@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Sky-Lens Surabaya - Eksplorasi Fisika Optik Senja</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700;800;900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['League Spartan', 'sans-serif'],
+                        body: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        skyLight: '#F0F4F8',
+                        cottonPink: '#FFB7B2',
+                        sunnyOrange: '#FF9F1C',
+                        sunsetPeach: '#FFDAC1',
+                        electricPink: '#FF4081',
+                        electricBlue: '#00B0FF',
+                        charcoal: '#1A2530',
+                    },
+                    boxShadow: {
+                        soft: '0 10px 35px -5px rgba(26, 37, 48, 0.08)',
+                        vibrant: '0 15px 30px -5px rgba(255, 64, 129, 0.18)',
+                        glowOrange: '0 0 25px rgba(255, 159, 28, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .font-heading { font-family: 'League Spartan', sans-serif; }
+        .font-body { font-family: 'Poppins', sans-serif; }
+        
+        body {
+            color: #1A2530;
+            background-color: #F0F4F8;
+            background-image: radial-gradient(at 0% 0%, rgba(255,183,178,0.1) 0, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(255,221,193,0.15) 0, transparent 50%);
+        }
+
+        .blob-bg {
+            filter: blur(80px);
+            opacity: 0.35;
+            mix-blend-mode: multiply;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(0.5deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 8s linear infinite;
+        }
+        
+        .card-pop {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-pop:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(26, 37, 48, 0.08);
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -40;
+            }
+        }
+        .gateway-line {
+            stroke-dasharray: 8, 8;
+            animation: dash 2s linear infinite;
+        }
+
+        .tab-btn.active-ar { background: #FF9F1C; color: white; box-shadow: 0 4px 15px rgba(255, 159, 28, 0.3); }
+        .tab-btn.active-ai { background: #00B0FF; color: white; box-shadow: 0 4px 15px rgba(0, 176, 255, 0.3); }
+        .tab-btn.active-lkpd { background: #FF4081; color: white; box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3); }
+        .tab-btn.active-quiz { background: #7C3AED; color: white; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3); }
+        .tab-btn.active-refleksi { background: #059669; color: white; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3); }
+
+        .zone-content {
+            transition: all 0.3s ease;
+        }
+
+        /* 3D Container Styles */
+        #three-container {
+            width: 100%;
+            height: 600px;
+            border-radius: 24px;
+            overflow: hidden;
+            background: #0a0a12;
+            position: relative;
+            border: 2px solid rgba(255,200,100,0.1);
+        }
+        #three-container canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* 3D Controls Overlay */
+        #three-controls {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            padding: 8px 14px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        #three-controls button {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: transparent;
+            color: rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        #three-controls button:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        #three-controls button.active-rayleigh { background: #3b82f6; color: white; border-color: #3b82f6; }
+        #three-controls button.active-mie { background: #f59e0b; color: white; border-color: #f59e0b; }
+        #three-controls button.active-pollution { background: #ef4444; color: white; border-color: #ef4444; }
+
+        /* 3D Slider */
+        #three-slider-container {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            padding: 14px 10px 18px 10px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,200,100,0.1);
+            z-index: 10;
+            width: 44px;
+        }
+        #three-slider-container label {
+            color: #f5e6d3;
+            font-weight: 700;
+            font-size: 8px;
+            letter-spacing: 1px;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            opacity: 0.7;
+        }
+        #three-slider-container input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 120px;
+            height: 4px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #4ade80, #facc15, #fb923c, #ef4444);
+            outline: none;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            cursor: pointer;
+        }
+        #three-slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffddbb, #ff8a4a);
+            border: 2px solid #ffcc88;
+            box-shadow: 0 0 15px rgba(255, 165, 0, 0.3);
+            cursor: pointer;
+        }
+        #three-slider-value {
+            color: #f0dec0;
+            font-size: 14px;
+            font-weight: 800;
+            background: rgba(0,0,0,0.5);
+            padding: 0 6px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,200,100,0.15);
+            min-width: 28px;
+            text-align: center;
+        }
+        #three-status-label {
+            color: #d4c0aa;
+            font-size: 7px;
+            letter-spacing: 0.5px;
+            background: rgba(0,0,0,0.5);
+            padding: 2px 6px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,200,100,0.1);
+            text-transform: uppercase;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        #three-info {
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            z-index: 10;
+            color: rgba(255,255,255,0.6);
+            font-size: 10px;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.4;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+            pointer-events: none;
+        }
+        #three-info strong {
+            font-size: 14px;
+            opacity: 1;
+            display: block;
+            font-family: 'League Spartan', sans-serif;
+            color: white;
+        }
+
+        @media (max-width: 640px) {
+            #three-container { height: 400px; }
+            #three-slider-container { right: 8px; padding: 10px 6px 14px 6px; width: 36px; }
+            #three-slider-container input[type="range"] { width: 90px; }
+            #three-slider-value { font-size: 11px; min-width: 20px; }
+            #three-controls { padding: 4px 10px; gap: 4px; bottom: 10px; }
+            #three-controls button { padding: 3px 8px; font-size: 7px; }
+            #three-info { font-size: 8px; top: 8px; left: 10px; }
+            #three-info strong { font-size: 11px; }
+        }
+    </style>
+</head>
+<body class="font-body overflow-x-hidden">
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-white/40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sunnyOrange to-electricPink flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-wind text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-2xl tracking-tight text-charcoal">SKY-<span class="text-sunnyOrange">LENS</span></span>
+                        <p class="text-[9px] text-charcoal/60 font-heading font-bold tracking-widest uppercase">Edisi Surabaya</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8 font-heading font-bold text-sm tracking-wide">
+                    <a href="#beranda" class="text-charcoal/80 hover:text-electricPink transition-colors">Beranda</a>
+                    <a href="#spot-difference" class="text-charcoal/80 hover:text-electricPink transition-colors">Eksplorasi</a>
+                    <a href="#eksplorasi-mendalam" class="text-charcoal/80 hover:text-electricPink transition-colors">Eksplorasi Mendalam</a>
+                    <a href="#gateways" class="text-charcoal/80 hover:text-electricPink transition-colors">Special Gateway</a>
+                    <a href="#playground" class="text-charcoal/80 hover:text-electricPink transition-colors">Laboratorium</a>
+                    <a href="#tentang-kami" class="text-charcoal/80 hover:text-electricPink transition-colors">Tentang Kami</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#playground" onclick="activatePlaygroundZone('ar')" class="font-heading font-extrabold text-xs tracking-wider uppercase px-5 py-3 rounded-full bg-electricPink text-white shadow-vibrant hover:bg-pink-600 transition-all hover:scale-105">
+                        Mulai Praktikum
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <header id="beranda" class="relative min-h-screen pt-28 pb-12 flex items-center overflow-hidden">
+        <div class="absolute top-24 left-10 w-96 h-96 bg-cottonPink/30 rounded-full blob-bg pointer-events-none"></div>
+        <div class="absolute top-[450px] right-10 w-[500px] h-[500px] bg-sunsetPeach/40 rounded-full blob-bg pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Sisi Kiri Hero -->
+                <div class="lg:col-span-7 space-y-6 text-left">
+                    <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl text-charcoal leading-none tracking-tight">
+                        SINGKAP RAHASIA DI BALIK <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sunnyOrange via-electricPink to-electricBlue">ESTETIKA LANGIT SENJA</span> <br>
+                        SURABAYA!
+                    </h1>
+                    
+                    <p class="text-charcoal/70 text-base sm:text-lg leading-relaxed max-w-2xl font-body">
+                        Kenapa langit sore kota kita bisa berwarna oranye sangat pekat? Apakah itu murni keindahan alam, atau ada sains serta polusi udara di baliknya? Yuk, intip lewat kacamata fisika optik bersama Sky-Lens!
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#playground" onclick="activatePlaygroundZone('ar')" class="px-8 py-4 rounded-full bg-sunnyOrange hover:bg-orange-600 text-white font-heading font-black text-base tracking-widest uppercase shadow-md transition-all hover:-translate-y-1 text-center">
+                            Mulai Petualangan AR!
+                        </a>
+                        <a href="#spot-difference" class="px-8 py-4 rounded-full border-2 border-charcoal text-charcoal hover:bg-charcoal hover:text-white font-heading font-black text-base tracking-widest uppercase transition-all hover:-translate-y-1 text-center">
+                            Pelajari Konsep
+                        </a>
+                    </div>
+                    
+                    <!-- Widget AQI -->
+                    <div class="p-5 rounded-3xl bg-white/80 border border-white/60 shadow-soft max-w-md flex items-center justify-between gap-6 transition-all duration-300" id="aqiWidget">
+                        <div class="flex items-center gap-4">
+                            <div id="aqiIconContainer" class="w-14 h-14 rounded-2xl bg-sunsetPeach/40 flex items-center justify-center text-sunnyOrange text-2xl">
+                                <i class="fa-solid fa-smog animate-bounce"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-extrabold text-sm text-charcoal uppercase tracking-wider">Kondisi Udara Surabaya</h4>
+                                <p id="aqiStatusText" class="text-xs text-charcoal/60 font-body">Sedang: Banyak partikel aerosol melayang di udara.</p>
+                                <span id="aqiBadge" class="inline-block mt-1 px-3 py-0.5 rounded-full text-[10px] font-heading font-bold bg-sunnyOrange text-white">AQI: SEDANG</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <button onclick="setLiveAQI('sehat')" class="px-2 py-1 text-[9px] font-body font-bold rounded bg-emerald-100 hover:bg-emerald-200 text-emerald-700 transition-all">Sehat</button>
+                            <button onclick="setLiveAQI('sedang')" class="px-2 py-1 text-[9px] font-body font-bold rounded bg-amber-100 hover:bg-amber-200 text-amber-700 transition-all">Sedang</button>
+                            <button onclick="setLiveAQI('kritis')" class="px-2 py-1 text-[9px] font-body font-bold rounded bg-red-100 hover:bg-red-200 text-red-700 transition-all">Polutif</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan Hero -->
+                <div class="lg:col-span-5 relative flex justify-center items-center">
+                    <div class="relative w-full aspect-square max-w-[420px] rounded-[40px] bg-gradient-to-tr from-[#9EE2FF] via-[#FFD3B6] to-[#FFAAA6] p-1 shadow-2xl animate-float">
+                        <div class="absolute inset-4 rounded-[36px] bg-[#FFF8F2] overflow-hidden flex flex-col justify-between p-6 shadow-inner">
+                            <div class="flex justify-between items-center z-10">
+                                <span class="px-3 py-1 rounded-full bg-white/85 font-heading font-extrabold text-[10px] tracking-wider text-charcoal uppercase">Kamera Simulasi</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                                    <span class="text-[9px] font-body text-charcoal/50">Online</span>
+                                </div>
+                            </div>
+
+                            <div class="relative flex-1 w-full flex items-center justify-center">
+                                <div class="absolute w-36 h-36 rounded-full bg-gradient-to-t from-sunnyOrange to-electricPink shadow-[0_0_40px_rgba(255,159,28,0.4)]"></div>
+                                <div class="absolute inset-0 z-20 pointer-events-none" id="heroCameraParticles"></div>
+                            </div>
+
+                            <!-- Siluet Surabaya -->
+                            <svg class="absolute bottom-0 left-0 w-full h-1/3 z-10" viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 120 H400 V95 L380 85 L360 95 L340 55 L320 95 L240 95 L235 45 L220 45 L215 95 H0 Z" fill="#1A2530" />
+                                <circle cx="160" cy="95" r="15" fill="#FF4081" opacity="0.25"/>
+                                <path d="M120 95 L140 35 L145 35 L150 95" stroke="#FF9F1C" stroke-width="2" opacity="0.4"/>
+                            </svg>
+
+                            <div class="z-10 bg-white/90 backdrop-blur-md p-3 rounded-2xl border border-charcoal/5 flex justify-between items-center shadow-md">
+                                <p class="text-[10px] font-body text-charcoal/70">Rasio Hamburan (Rayleigh/Mie):</p>
+                                <span class="text-xs font-heading font-bold text-electricPink" id="rayleighMieRatio">1.25 (Oranye Dominan)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] transform rotate-180">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-14 fill-white">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,55.05,16.22,83.82,22.47,151.77,37.23,222.61,48.24,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- ============ SPOT DIFFERENCE ============ -->
+    <section id="spot-difference" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-electricPink font-heading font-black tracking-widest text-xs uppercase bg-pink-100 px-4 py-1.5 rounded-full">Perbandingan Visual</span>
+                <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-charcoal mt-4 leading-none uppercase">
+                    Langit Biru Bersih VS Langit Jingga Pekat
+                </h2>
+                <p class="text-charcoal/70 mt-4 text-base font-body">
+                    Kamu tim langit biru yang kalem, atau langit oranye yang 'ngejreng'? Mari telusuri bagaimana jalannya cahaya berinteraksi dengan atmosfer bumi kita pada kedua skenario ini.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch mb-12">
+                
+                <!-- Langit Bersih -->
+                <div class="p-8 rounded-[32px] bg-gradient-to-br from-[#E0F2FE] to-[#F0FDFA] border-2 border-white flex flex-col justify-between shadow-soft card-pop">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-4 py-1.5 rounded-full bg-white font-body font-bold text-xs text-[#0284C7] shadow-sm">Atmosfer Bersih</span>
+                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-emerald-500 shadow-sm">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-heading font-black text-2xl text-charcoal uppercase tracking-tight">Hamburan Rayleigh</h3>
+                        <p class="text-charcoal/70 text-sm leading-relaxed font-body mt-4">
+                            Saat udara Surabaya bebas polutan, hanya molekul gas mikro (Nitrogen dan Oksigen) yang mengisi udara. Gas ini sangat kecil sehingga menyebatkan gelombang cahaya pendek (biru & ungu) secara efisien. Saat matahari terbenam, gradasi langit tampak jernih, biru pastel, bercampur jingga alami yang tipis.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-charcoal/5 flex items-center justify-between text-xs font-body font-semibold">
+                        <span class="text-[#0284C7]"><i class="fa-solid fa-wind mr-1"></i> PM2.5 Rendah (&lt; 15 µg/m³)</span>
+                        <span class="text-charcoal/50">Warna: Biru / Soft Pink</span>
+                    </div>
+                </div>
+
+                <!-- Langit Berpolusi -->
+                <div class="p-8 rounded-[32px] bg-gradient-to-br from-[#FFF7ED] to-[#FFEDD5] border-2 border-white flex flex-col justify-between shadow-soft card-pop">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-4 py-1.5 rounded-full bg-white font-body font-bold text-xs text-sunnyOrange shadow-sm">Atmosfer Berdebu</span>
+                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-amber-600 shadow-sm">
+                                <i class="fa-solid fa-industry"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-heading font-black text-2xl text-charcoal uppercase tracking-tight">Hamburan Mie</h3>
+                        <p class="text-charcoal/70 text-sm leading-relaxed font-body mt-4">
+                            Saat emisi transportasi dan debu PM2.5 menumpuk di atas Surabaya, partikel padat berukuran mikro yang sebanding dengan panjang gelombang cahaya menyebar di udara. Partikel besar ini memicu hamburan Mie, menyebarkan gelombang panjang merah dan jingga secara masif ke segala arah, sehingga senja terlihat kusam dan oranye pekat.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-charcoal/5 flex items-center justify-between text-xs font-body font-semibold">
+                        <span class="text-sunnyOrange"><i class="fa-solid fa-triangle-exclamation mr-1"></i> PM2.5 Tinggi (&gt; 100 µg/m³)</span>
+                        <span class="text-charcoal/50">Warna: Jingga Kusam Pekat</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Critical Thinking Trigger -->
+            <div class="max-w-5xl mx-auto p-8 rounded-[36px] bg-gradient-to-tr from-sunsetPeach/40 to-[#FFF1F2] border-2 border-dashed border-sunnyOrange/40 shadow-soft">
+                <div class="flex flex-col md:flex-row items-center gap-6 text-left">
+                    <div class="w-16 h-16 rounded-2xl bg-sunnyOrange/10 text-sunnyOrange flex items-center justify-center text-3xl flex-shrink-0">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <span class="px-3 py-1 rounded-full bg-sunnyOrange/20 text-orange-700 font-heading font-extrabold text-[10px] tracking-wide uppercase">Tantangan Kognitif</span>
+                        <h4 class="font-heading font-black text-xl text-charcoal leading-none uppercase">TEKA-TEKI FISIKA: Senja di Puncak Gunung vs Senja Surabaya</h4>
+                        <p class="text-xs text-charcoal/70 leading-relaxed font-body">
+                            Tahukah kamu? Di puncak gunung yang udaranya sangat bersih bebas polusi, langit saat matahari terbenam juga berwarna jingga kemerahan yang megah. Padahal, di tengah polusi kota Surabaya, senja kita juga sering berwarna jingga pekat kusam. Mengapa senja di tempat yang sangat bersih bisa sama-sama berwarna jingga dengan tempat yang dipenuhi polutan? Di mana letak perbedaan fisis mekanisme hamburan cahayanya?
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row md:flex-col gap-2 flex-shrink-0 w-full md:w-auto">
+                        <button onclick="askAiCriticalPrompt()" class="px-5 py-3 rounded-2xl bg-electricBlue text-white font-heading font-extrabold text-xs tracking-wider uppercase hover:bg-sky-600 transition-all shadow-md text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-robot"></i> Pecahkan via AI Chat
+                        </button>
+                        <a href="#eksplorasi-mendalam" class="px-5 py-3 rounded-2xl border border-charcoal/20 text-charcoal hover:bg-charcoal hover:text-white font-heading font-extrabold text-xs tracking-wider uppercase transition-all text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> Eksplorasi Teori
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ EKSPLORASI MENDALAM ============ -->
+    <section id="eksplorasi-mendalam" class="py-24 bg-gradient-to-b from-white to-skyLight relative border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-electricBlue font-heading font-black tracking-widest text-xs uppercase bg-sky-100 px-4 py-1.5 rounded-full">Khasanah Teoretis</span>
+                <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-charcoal mt-4 leading-none uppercase">
+                    Eksplorasi Mendalam: Hukum Hamburan Spektrum Cahaya
+                </h2>
+                <p class="text-charcoal/70 mt-4 text-base font-body">
+                    Mari kita bedah secara ilmiah bagaimana partikel-partikel tak kasat mata di langit membentuk mahakarya gradasi senja.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto items-stretch">
+                <!-- Panel Navigasi Teori -->
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    <button onclick="switchTeoriTab('rayleigh')" id="teoriTab-rayleigh" class="teori-tab-btn p-5 rounded-2xl bg-white border-2 border-sky-400 text-left transition-all shadow-soft flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-[#0284C7] flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-certificate animate-spin-slow"></i></div>
+                        <div>
+                            <h4 class="font-heading font-black text-base text-charcoal uppercase leading-tight">Hukum Hamburan Rayleigh</h4>
+                            <p class="text-[11px] text-charcoal/60 font-body mt-1">Fenomena molekul gas halus & warna biru langit.</p>
+                        </div>
+                    </button>
+
+                    <button onclick="switchTeoriTab('mie')" id="teoriTab-mie" class="teori-tab-btn p-5 rounded-2xl bg-white border-2 border-transparent hover:border-sunnyOrange/40 text-left transition-all shadow-soft flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-orange-100 text-sunnyOrange flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-circle-notch"></i></div>
+                        <div>
+                            <h4 class="font-heading font-black text-base text-charcoal uppercase leading-tight">Mekanisme Hamburan Mie</h4>
+                            <p class="text-[11px] text-charcoal/60 font-body mt-1">Interaksi aerosol padat/PM2.5 & warna jingga berdebu.</p>
+                        </div>
+                    </button>
+
+                    <button onclick="switchTeoriTab('lintasan')" id="teoriTab-lintasan" class="teori-tab-btn p-5 rounded-2xl bg-white border-2 border-transparent hover:border-pink-400/40 text-left transition-all shadow-soft flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-pink-100 text-electricPink flex items-center justify-center text-lg flex-shrink-0"><i class="fa-solid fa-arrows-left-right"></i></div>
+                        <div>
+                            <h4 class="font-heading font-black text-base text-charcoal uppercase leading-tight">Faktor Panjang Lintasan</h4>
+                            <p class="text-[11px] text-charcoal/60 font-body mt-1">Mengapa sudut datang matahari mengubah rona langit.</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Konten Teori -->
+                <div class="lg:col-span-8 bg-white p-8 sm:p-10 rounded-[36px] border border-charcoal/5 shadow-soft flex flex-col justify-between text-left">
+                    <!-- Rayleigh -->
+                    <div id="teoriContent-rayleigh" class="teori-content-block space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <h3 class="font-heading font-black text-2xl text-charcoal uppercase tracking-tight">Hukum Hamburan Rayleigh </h3>
+                            <span class="px-3 py-1 rounded bg-sky-100 text-sky-800 font-mono text-[10px] font-bold">Ukuran Partikel &lt;&lt; Wavelength</span>
+                        </div>
+                        <p class="text-xs text-charcoal/70 leading-relaxed font-body">
+                            Ditemukan oleh Lord Rayleigh, teori ini menyatakan bahwa intensitas cahaya yang dihamburkan oleh molekul gas nitrogen atau oksigen di udara berbanding terbalik dengan pangkat empat dari panjang gelombangnya.
+                        </p>
+                        <div class="p-5 rounded-2xl bg-[#F0FDFA] border border-emerald-100 text-xs text-emerald-800 space-y-2">
+                            <p class="font-heading font-bold uppercase tracking-wider"><i class="fa-solid fa-circle-check mr-1.5"></i> Mekanisme Fisis:</p>
+                            <p class="font-body">Cahaya biru (450 nm) memiliki panjang gelombang yang jauh lebih pendek dibanding cahaya merah (700 nm). Akibatnya, cahaya biru dihamburkan hampir 10 kali lebih kuat oleh gas atmosfer murni. Itulah alasan mengapa langit pada kondisi siang hari yang cerah berwarna biru bersih.</p>
+                        </div>
+                    </div>
+
+                    <!-- Mie -->
+                    <div id="teoriContent-mie" class="teori-content-block space-y-6 hidden">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <h3 class="font-heading font-black text-2xl text-charcoal uppercase tracking-tight">Mekanisme Hamburan Mie</h3>
+                            <span class="px-3 py-1 rounded bg-amber-100 text-amber-800 font-mono text-[10px] font-bold">Ukuran Partikel mendekati nilai Wavelength</span>
+                        </div>
+                        <p class="text-xs text-charcoal/70 leading-relaxed font-body">
+                            Dirumuskan oleh fisikawan Jerman Gustav Mie pada tahun 1908. Ketika atmosfer dipenuhi oleh polutan, debu kasar, uap air, maupun asap sisa kendaraan (PM2.5), hamburan yang terjadi bukan lagi Rayleigh, melainkan Mie. Hamburan Mie terjadi pada partikel dengan ukuran yang sebanding atau lebih besar dari panjang gelombang cahaya tampak.
+                        </p>
+                        <div class="p-5 rounded-2xl bg-[#FFF7ED] border border-orange-100 text-xs text-orange-800 space-y-2">
+                            <p class="font-heading font-bold uppercase tracking-wider"><i class="fa-solid fa-circle-check mr-1.5"></i> Karakteristik Fisis:</p>
+                            <p class="font-body">Berbeda dengan Rayleigh yang sangat sensitif pada panjang gelombang pendek, hamburan Mie cenderung menyebarkan semua panjang gelombang secara hampir merata ke arah depan. Akibatnya, langit senja Surabaya yang berpolusi tinggi akan terlihat berwarna jingga kusam atau abu-abu keputihan karena intensitas cahaya putih dan jingga baur bercampur merata.</p>
+                        </div>
+                    </div>
+
+                    <!-- Lintasan -->
+                    <div id="teoriContent-lintasan" class="teori-content-block space-y-6 hidden">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <h3 class="font-heading font-black text-2xl text-charcoal uppercase tracking-tight">Panjang Lintasan Atmosfer</h3>
+                            <span class="px-3 py-1 rounded bg-pink-100 text-pink-800 font-mono text-[10px] font-bold">Faktor Sudut Matahari</span>
+                        </div>
+                        <p class="text-xs text-charcoal/70 leading-relaxed font-body">
+                            Mengapa siang hari langit berwarna biru, sedangkan sore hari berubah menjadi jingga/merah? Kuncinya ada pada ketebalan atau panjang lintasan udara yang harus dilewati oleh sinar matahari sebelum mencapai bola mata kita.
+                        </p>
+                        <div class="p-5 rounded-2xl bg-pink-50 border border-pink-100 text-xs text-pink-800 space-y-2">
+                            <p class="font-heading font-bold uppercase tracking-wider"><i class="fa-solid fa-circle-check mr-1.5"></i> Perjalanan Berkas Cahaya:</p>
+                            <p class="font-body">Saat senja, matahari berada dekat dengan garis cakrawala. Sinar matahari harus menempuh lintasan atmosfer yang jauh lebih panjang (hingga 10 kali lipat dibanding siang hari). Selama perjalanan panjang ini, cahaya biru sudah habis dihamburkan di daerah lain sebelum sampai ke mata kita, sehingga yang tersisa hanya gelombang panjang merah dan oranye.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-slate-100 flex items-center justify-between">
+                        <p class="text-[10px] text-charcoal/50 font-body">Lanjut praktikkan pemahaman ini pada simulator interaktif di zona laboratorium.</p>
+                        <a href="#playground" class="text-xs font-heading font-extrabold text-electricPink uppercase inline-flex items-center gap-1">Lompat ke Laboratorium <i class="fa-solid fa-flask"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ GATEWAYS ============ -->
+    <section id="gateways" class="py-24 bg-[#FFF1F2] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-sunnyOrange font-heading font-black tracking-widest text-xs uppercase bg-orange-100 px-4 py-1.5 rounded-full">Alur Petualangan</span>
+                <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-charcoal mt-4 uppercase">5 SPECIAL GATEWAY</h2>
+                <p class="text-charcoal/70 mt-3 text-sm font-body">Klik salah satu gerbang di bawah ini untuk teleportasi langsung ke wahana eksperimen interaktif fisika optik.</p>
+            </div>
+
+            <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto z-10">
+                
+                <button onclick="activatePlaygroundZone('ar')" class="p-6 rounded-[28px] bg-white border-2 border-[#FFD3B6] text-left hover:border-sunnyOrange transition-all duration-300 shadow-soft hover:shadow-glowOrange group relative overflow-hidden flex flex-col justify-between min-h-[220px]">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 bg-[#FFD3B6]/20 rounded-full transition-transform group-hover:scale-150"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sunnyOrange to-yellow-400 text-white flex items-center justify-center text-lg shadow-md group-hover:animate-bounce">
+                        <i class="fa-solid fa-camera-rotate"></i>
+                    </div>
+                    <div class="space-y-1 mt-4">
+                        <h4 class="font-heading font-extrabold text-base text-charcoal uppercase tracking-tight">Ruang Web-AR</h4>
+                        <p class="text-[11px] text-charcoal/70 font-body leading-relaxed">Buka kamera simulasi, bedah dispersi spektrum gelombang.</p>
+                    </div>
+                    <span class="text-[10px] font-heading font-extrabold text-sunnyOrange uppercase mt-2 inline-flex items-center gap-1">Masuk Zona <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+
+                <button onclick="activatePlaygroundZone('ai')" class="p-6 rounded-[28px] bg-white border-2 border-sky-200 text-left hover:border-[#00B0FF] transition-all duration-300 shadow-soft hover:shadow-[0_0_25px_rgba(0,176,255,0.25)] group relative overflow-hidden flex flex-col justify-between min-h-[220px]">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 bg-sky-100/30 rounded-full transition-transform group-hover:scale-150"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#00B0FF] to-sky-300 text-white flex items-center justify-center text-lg shadow-md group-hover:animate-bounce">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="space-y-1 mt-4">
+                        <h4 class="font-heading font-extrabold text-base text-charcoal uppercase tracking-tight">AI Asisten</h4>
+                        <p class="text-[11px] text-charcoal/70 font-body leading-relaxed">Mentok saat belajar? Tanya asisten pintar pembimbing kognitifmu.</p>
+                    </div>
+                    <span class="text-[10px] font-heading font-extrabold text-electricBlue uppercase mt-2 inline-flex items-center gap-1">Masuk Zona <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+
+                <button onclick="activatePlaygroundZone('lkpd')" class="p-6 rounded-[28px] bg-white border-2 border-pink-200 text-left hover:border-electricPink transition-all duration-300 shadow-soft hover:shadow-[0_0_25px_rgba(255,64,129,0.25)] group relative overflow-hidden flex flex-col justify-between min-h-[220px]">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 bg-pink-100/30 rounded-full transition-transform group-hover:scale-150"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-electricPink to-pink-300 text-white flex items-center justify-center text-lg shadow-md group-hover:animate-bounce">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <div class="space-y-1 mt-4">
+                        <h4 class="font-heading font-extrabold text-base text-charcoal uppercase tracking-tight">LKPD Digital</h4>
+                        <p class="text-[11px] text-charcoal/70 font-body leading-relaxed">Isi laporan praktikum fisis & unduh berkas tugas resmimu.</p>
+                    </div>
+                    <span class="text-[10px] font-heading font-extrabold text-electricPink uppercase mt-2 inline-flex items-center gap-1">Masuk Zona <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+
+                <button onclick="activatePlaygroundZone('quiz')" class="p-6 rounded-[28px] bg-white border-2 border-purple-200 text-left hover:border-purple-600 transition-all duration-300 shadow-soft hover:shadow-[0_0_25px_rgba(147,51,234,0.25)] group relative overflow-hidden flex flex-col justify-between min-h-[220px]">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 bg-purple-100/30 rounded-full transition-transform group-hover:scale-150"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-fuchsia-400 text-white flex items-center justify-center text-lg shadow-md group-hover:animate-bounce">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div class="space-y-1 mt-4">
+                        <h4 class="font-heading font-extrabold text-base text-charcoal uppercase tracking-tight">Kuis HOTS</h4>
+                        <p class="text-[11px] text-charcoal/70 font-body leading-relaxed">Naikkan poin XP dan taklukkan skenario detektif fisika.</p>
+                    </div>
+                    <span class="text-[10px] font-heading font-extrabold text-purple-600 uppercase mt-2 inline-flex items-center gap-1">Masuk Zona <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+
+                <button onclick="activatePlaygroundZone('refleksi')" class="p-6 rounded-[28px] bg-white border-2 border-emerald-200 text-left hover:border-emerald-600 transition-all duration-300 shadow-soft hover:shadow-[0_0_25px_rgba(16,185,129,0.25)] group relative overflow-hidden flex flex-col justify-between min-h-[220px]">
+                    <div class="absolute -top-6 -right-6 w-16 h-16 bg-emerald-100/30 rounded-full transition-transform group-hover:scale-150"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 text-white flex items-center justify-center text-lg shadow-md group-hover:animate-bounce">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                    </div>
+                    <div class="space-y-1 mt-4">
+                        <h4 class="font-heading font-extrabold text-base text-charcoal uppercase tracking-tight">Mading Refleksi</h4>
+                        <p class="text-[11px] text-charcoal/70 font-body leading-relaxed">Suarakan janji aksimu demi langit biru kota Surabaya.</p>
+                    </div>
+                    <span class="text-[10px] font-heading font-extrabold text-emerald-600 uppercase mt-2 inline-flex items-center gap-1">Masuk Zona <i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-14 fill-skyLight">
+                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86C222.61,64.64,151.77,53.63,83.82,38.87,55.05,32.62,26.9,25.15,0,16.4V120H1200V95.83C1132.19,118.92,1055.71,111.31,985.66,92.83Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ============ PLAYGROUND / LABORATORIUM ============ -->
+    <section id="playground" class="py-24 bg-skyLight relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-electricBlue font-heading font-black tracking-widest text-xs uppercase bg-sky-100 px-4 py-1.5 rounded-full">Pusat Eksplorasi Aktif</span>
+                <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-charcoal mt-4 uppercase">LABORATORIUM FISIKA OPTIK</h2>
+            </div>
+
+            <!-- Tab Navigasi -->
+            <div class="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto mb-10 bg-white p-2.5 rounded-2xl border border-charcoal/5 shadow-sm">
+                <button id="tabBtn-ar" onclick="switchZoneTab('ar')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-body font-bold tracking-wider uppercase transition-all bg-sunnyOrange text-white shadow">
+                    <i class="fa-solid fa-camera mr-1"></i> Web-AR 3D
+                </button>
+                <button id="tabBtn-ai" onclick="switchZoneTab('ai')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-body font-bold tracking-wider uppercase transition-all text-charcoal/60 hover:text-charcoal">
+                    <i class="fa-solid fa-robot mr-1"></i> Tanya AI
+                </button>
+                <button id="tabBtn-lkpd" onclick="switchZoneTab('lkpd')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-body font-bold tracking-wider uppercase transition-all text-charcoal/60 hover:text-charcoal">
+                    <i class="fa-solid fa-file-pdf mr-1"></i> File LKPD
+                </button>
+                <button id="tabBtn-quiz" onclick="switchZoneTab('quiz')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-body font-bold tracking-wider uppercase transition-all text-charcoal/60 hover:text-charcoal">
+                    <i class="fa-solid fa-gamepad mr-1"></i> Kuis HOTS
+                </button>
+                <button id="tabBtn-refleksi" onclick="switchZoneTab('refleksi')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-body font-bold tracking-wider uppercase transition-all text-charcoal/60 hover:text-charcoal">
+                    <i class="fa-solid fa-heart mr-1"></i> Komitmen
+                </button>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- ZONE AR - 3D DIORAMA INTERAKTIF              -->
+            <!-- ============================================ -->
+            <div id="zone-ar" class="zone-content space-y-6">
+                <!-- Deskripsi -->
+                <div class="text-center max-w-3xl mx-auto">
+                    <span class="px-3 py-1 rounded-full bg-orange-100 text-sunnyOrange font-heading font-bold text-[10px] tracking-wide uppercase">Fitur Web-AR 3D</span>
+                    <h3 class="font-heading font-black text-2xl text-charcoal mt-2">DIORAMA 3D ATMOSFER SURABAYA</h3>
+                    <p class="text-xs text-charcoal/70 font-body mt-1">
+                        Eksplorasi visual 3D interaktif kota Surabaya. Geser slider aerosol untuk melihat perubahan kondisi atmosfer secara real-time.
+                    </p>
+                </div>
+
+                <!-- 3D Container -->
+                <div id="three-container">
+                    <!-- Info 3D -->
+                    <div id="three-info">
+                        <strong>🌆 Diorama 3D Surabaya</strong>
+                        Drag rotasi • Scroll zoom
+                    </div>
+
+                    <!-- 3D Slider -->
+                    <div id="three-slider-container">
+                        <label for="threeSlider">AEROSOL</label>
+                        <input type="range" id="threeSlider" min="0" max="10" value="4" step="0.1">
+                        <div id="three-slider-value">4.0</div>
+                        <div id="three-status-label">🌫 MODERATE</div>
+                    </div>
+
+                    <!-- 3D Controls -->
+                    <div id="three-controls">
+                        <button id="three-btn-rayleigh" class="active-rayleigh" onclick="setThreePreset('rayleigh')">🌤 Rayleigh</button>
+                        <button id="three-btn-mie" onclick="setThreePreset('mie')">🌫 Mie</button>
+                        <button id="three-btn-pollution" onclick="setThreePreset('pollution')">🔥 Polusi</button>
+                        <button onclick="resetThreeCamera()">↺ Reset</button>
+                        <button onclick="toggleThreeAutoRotate()">⟳ Auto</button>
+                    </div>
+                </div>
+
+                <!-- Keterangan -->
+                <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto text-center text-xs">
+                    <div class="p-3 rounded-xl bg-white/80 border border-charcoal/5">
+                        <span class="text-emerald-500 font-bold block">🌤 Rayleigh</span>
+                        <span class="text-charcoal/60">Langit biru bersih</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/80 border border-charcoal/5">
+                        <span class="text-amber-500 font-bold block">🌫 Mie</span>
+                        <span class="text-charcoal/60">Jingga berdebu</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/80 border border-charcoal/5">
+                        <span class="text-red-500 font-bold block">🔥 Polusi Tinggi</span>
+                        <span class="text-charcoal/60">Langit merah pekat</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- ZONE AI                                      -->
+            <!-- ============================================ -->
+            <div id="zone-ai" class="zone-content space-y-8 hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto">
+                    <div class="lg:col-span-5 text-left space-y-4 flex flex-col justify-center">
+                        <span class="px-3 py-1 rounded-full bg-sky-100 text-electricBlue font-heading font-bold text-[10px] tracking-wide uppercase">AI Scaffolding</span>
+                        <h3 class="font-heading font-black text-2xl text-charcoal leading-none uppercase">ASISTEN PINTAR FISIKA</h3>
+                        <p class="text-xs text-charcoal/70 leading-relaxed font-body">
+                            Mengalami kebuntuan di tengah proses penyelidikan? AI kami tidak memberikan bocoran jawaban instan, melainkan memberikan petunjuk (*scaffolding*) agar Anda menemukan solusinya sendiri secara mandiri.
+                        </p>
+                        <div class="space-y-2 pt-2">
+                            <button onclick="preloadAiPrompt('Kenapa langit oranye di puncak gunung yang bersih berbeda dengan langit oranye berpolusi di Surabaya?')" class="w-full text-left p-3 rounded-xl bg-white border border-charcoal/5 hover:border-sky-300 hover:bg-sky-50 transition-all text-xs font-body font-medium flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass text-sky-400 text-xs"></i> "Gunung vs Senja Surabaya?"
+                            </button>
+                            <button onclick="preloadAiPrompt('Apa bedanya Hamburan Rayleigh dan Hamburan Mie?')" class="w-full text-left p-3 rounded-xl bg-white border border-charcoal/5 hover:border-sky-300 hover:bg-sky-50 transition-all text-xs font-body font-medium flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass text-sky-400 text-xs"></i> "Apa bedanya Rayleigh vs Mie?"
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 w-full max-w-[480px] bg-white rounded-3xl border border-charcoal/5 shadow-soft overflow-hidden h-[400px] flex flex-col justify-between mx-auto">
+                        <div class="p-4 bg-skyLight border-b border-charcoal/5 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8.5 h-8.5 rounded-full bg-electricBlue/10 text-electricBlue flex items-center justify-center text-sm shadow-inner">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <div class="text-left">
+                                    <h5 class="text-xs font-heading font-bold uppercase tracking-wide text-charcoal">Asisten Optika</h5>
+                                    <p class="text-[9px] text-emerald-500 font-bold uppercase tracking-wider flex items-center gap-1"><span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping"></span> Pendamping Belajar</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 p-4 overflow-y-auto space-y-4 text-left" id="aiChatWrapper">
+                            <div class="flex items-start gap-3 max-w-[85%]">
+                                <div class="w-7 h-7 rounded-full bg-electricBlue/10 text-electricBlue flex items-center justify-center text-xs flex-shrink-0">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <div class="bg-slate-100 rounded-2xl rounded-tl-none px-4 py-3 border border-charcoal/5">
+                                    <p class="text-xs text-charcoal font-body leading-relaxed">Halo! Saya asisten optikamu. Silakan ketik pertanyaan tentang langit senja Surabaya di bawah ini.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form onsubmit="handleAiSendMessage(event)" class="p-3 border-t border-charcoal/5 bg-slate-50 flex items-center gap-2">
+                            <input id="aiUserInputField" type="text" placeholder="Tanyakan petunjuk fisis..." class="flex-1 px-4 py-2.5 bg-white border border-charcoal/10 rounded-xl text-xs font-body focus:outline-none focus:border-electricBlue text-charcoal" />
+                            <button type="submit" class="w-10 h-10 rounded-xl bg-electricBlue hover:bg-sky-600 text-white flex items-center justify-center transition-all shadow-md flex-shrink-0"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- ZONE LKPD                                    -->
+            <!-- ============================================ -->
+            <div id="zone-lkpd" class="zone-content space-y-8 hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
+                    <div class="lg:col-span-5 p-6 rounded-3xl bg-white border border-charcoal/5 shadow-soft flex flex-col justify-between">
+                        <div class="space-y-4 text-left">
+                            <span class="px-3 py-1 rounded-full bg-pink-100 text-electricPink font-heading font-bold text-[10px] tracking-wide uppercase">Sandbox Lab</span>
+                            <h3 class="font-heading font-black text-xl text-charcoal uppercase leading-none">Simulator Konsentrasi Aerosol</h3>
+                            <p class="text-xs text-charcoal/60 leading-relaxed font-body">Gunakan penggeser di bawah ini untuk mensimulasikan kepadatan partikel polutan padat (PM2.5) di atmosfer Surabaya dan amati jenis hamburannya.</p>
+                            
+                            <div class="space-y-2 pt-2">
+                                <label class="text-[11px] font-heading font-bold text-charcoal/70 uppercase">Kondisi Udara: <span id="labDustLabel" class="text-sunnyOrange font-extrabold">Sedang / Berdebu</span></label>
+                                <input type="range" id="labDustSlider" min="1" max="4" step="1" value="2" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sunnyOrange" />
+                            </div>
+                        </div>
+
+                        <div class="relative w-full h-32 rounded-2xl bg-slate-900 overflow-hidden shadow-inner flex items-center justify-center mt-6">
+                            <div id="labSandboxDustContainer" class="absolute inset-0 flex flex-wrap gap-1 p-4 items-center justify-center"></div>
+                            <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-black/70 text-white text-[9px] font-mono border border-white/5 uppercase">Ruang Atmosfer</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-slate-200 shadow-xl overflow-hidden flex flex-col">
+                        <div class="p-4 bg-slate-100 border-b-2 border-slate-200 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-file-pdf text-red-500 text-base"></i>
+                                <span class="font-heading font-extrabold text-xs text-charcoal uppercase tracking-wider">Modul_LKPD_Optika_Atmosfer.doc</span>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[9px] font-mono">Format Tugas</span>
+                        </div>
+
+                        <div class="p-6 space-y-4 text-left flex-1 font-body">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-heading font-bold text-charcoal/60 uppercase">Nama Siswa / Kelompok</label>
+                                    <input type="text" id="lkpdStudentName" placeholder="Tulis namamu..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-body focus:outline-none focus:border-electricPink text-charcoal" />
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-heading font-bold text-charcoal/60 uppercase">Mata Pelajaran</label>
+                                    <input type="text" readonly value="Fisika Optik Atmosfer" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-body text-charcoal/60" />
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 text-[11px] text-charcoal/80">
+                                <h5 class="font-heading font-bold text-xs text-charcoal uppercase">PARAMETER SIMULATOR AKTIF:</h5>
+                                <p><i class="fa-solid fa-smog mr-1 text-sunnyOrange"></i> Konsentrasi PM2.5: <span id="fileAerosolVal" class="font-semibold text-charcoal">Sedang</span></p>
+                                <p><i class="fa-solid fa-circle-nodes mr-1 text-[#00B0FF]"></i> Hamburan Dominan: <span id="fileScatteringType" class="font-semibold text-charcoal">Kombinasi Rayleigh & Mie</span></p>
+                            </div>
+
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-heading font-bold text-charcoal/60 uppercase">Analisis Esai Siswa</label>
+                                <textarea id="lkpdStudentAnalysis" rows="4" placeholder="Jelaskan hubungan antara tingginya polusi udara Surabaya dengan memudarnya warna langit biru senja Rayleigh menurut analisismu..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-body focus:outline-none focus:border-electricPink text-charcoal"></textarea>
+                            </div>
+
+                            <div class="flex gap-2 pt-2">
+                                <button onclick="downloadStudentFile()" class="flex-1 py-3 bg-electricPink hover:bg-pink-600 text-white font-heading font-extrabold text-xs tracking-wider uppercase rounded-xl transition-all shadow-md flex items-center justify-center gap-2"><i class="fa-solid fa-download"></i> Unduh Berkas LKPD (.doc)</button>
+                                <button onclick="clearStudentFileData()" class="px-4 py-3 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-body font-bold transition-all text-slate-500">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- ZONE QUIZ                                    -->
+            <!-- ============================================ -->
+            <div id="zone-quiz" class="zone-content space-y-8 hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
+                    <div class="lg:col-span-4 p-6 rounded-3xl bg-white border border-charcoal/5 shadow-soft text-left space-y-4">
+                        <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-600 font-heading font-bold text-[10px] tracking-wide uppercase">Skenario Interaktif</span>
+                        <h3 class="font-heading font-black text-xl text-charcoal uppercase leading-none">Misi Detektif Optik</h3>
+                        <p class="text-xs text-charcoal/60 leading-relaxed font-body">Bantu detektif menyidik fenomena optik langit Surabaya dan kumpulkan XP untuk meraih predikat luhur.</p>
+                        
+                        <div class="pt-4 border-t border-slate-100 space-y-3">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-body text-charcoal/60">Pangkat Detektif:</span>
+                                <span id="detektifRank" class="font-heading font-bold text-purple-600 uppercase">Pemula Lingkungan</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-body text-charcoal/60">Poin Akumulasi:</span>
+                                <span id="quizScoreText" class="font-heading font-bold text-yellow-500">0 XP</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div id="quizProgressBar" class="w-0 h-full bg-purple-600 transition-all duration-300"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="quizContainerBox" class="lg:col-span-8 p-6 rounded-3xl bg-white border border-charcoal/5 shadow-soft text-left">
+                        <div class="flex justify-between items-center mb-3">
+                            <span id="quizIndexLabel" class="text-[10px] font-heading font-black text-purple-600 uppercase tracking-widest">Kasus 1 dari 3</span>
+                            <span class="text-[10px] font-body font-bold text-amber-500 uppercase"><i class="fa-solid fa-gamepad mr-1"></i> Story Mode</span>
+                        </div>
+
+                        <div class="w-full h-32 rounded-2xl border border-charcoal/15 overflow-hidden relative mb-4 shadow-inner flex items-end">
+                            <div id="quizStimulusSky" class="absolute inset-0 bg-gradient-to-t from-sunnyOrange to-amber-900 transition-all duration-700"></div>
+                            <div id="quizStimulusDust" class="absolute inset-0 bg-black/10 opacity-70 transition-all duration-700"></div>
+                            
+                            <svg class="absolute bottom-0 left-0 w-full h-1/2 z-10" viewBox="0 0 400 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 60 H400 V40 L380 32 L360 40 L340 10 L320 40 L220 40 L210 5 L190 5 L180 40 H0 Z" fill="#111827" />
+                                <line x1="120" y1="40" x2="140" y2="10" stroke="#F59E0B" stroke-width="1.5" opacity="0.6"/>
+                                <line x1="160" y1="40" x2="140" y2="10" stroke="#F59E0B" stroke-width="1.5" opacity="0.6"/>
+                            </svg>
+
+                            <div class="absolute top-2 left-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white text-[9px] font-mono flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                                <span id="quizLocationLabel">Pesisir Kenjeran, Surabaya</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-purple-50 border border-purple-100 rounded-xl p-3 mb-4">
+                            <p id="quizStoryIntro" class="text-xs text-purple-900 font-body italic leading-relaxed">"Kamu sedang memantau Jembatan Suramadu di kala senja..."</p>
+                        </div>
+
+                        <h4 id="quizQuestionText" class="font-heading font-extrabold text-base text-charcoal uppercase leading-tight mb-4">Pernyataan Soal...</h4>
+                        
+                        <div id="quizAnswersWrapper" class="space-y-2"></div>
+
+                        <div class="mt-4 flex justify-end">
+                            <button onclick="handleNextQuizItem()" id="quizNextBtn" class="px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-heading font-bold text-xs uppercase shadow transition-all flex items-center gap-2">Kasus Selanjutnya <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- ZONE REFLEKSI                                -->
+            <!-- ============================================ -->
+            <div id="zone-refleksi" class="zone-content space-y-8 hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
+                    <div class="lg:col-span-5 p-6 rounded-3xl bg-white border border-charcoal/5 shadow-soft text-left space-y-4">
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-600 font-heading font-bold text-[10px] tracking-wide uppercase">Refleksi Ekologis</span>
+                        <h3 class="font-heading font-black text-xl text-charcoal uppercase leading-none">Mading Aspirasi</h3>
+                        <p class="text-xs text-charcoal/60 leading-relaxed font-body">Tempelkan gagasan fisis dan janjimu untuk menekan emisi polutan PM2.5 di kota Surabaya agar senja Rayleigh yang asri kembali berseri.</p>
+                        
+                        <div class="space-y-3 pt-2">
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-heading font-bold text-charcoal/60 uppercase">Nama Lengkap</label>
+                                <input type="text" id="pledgeNameInput" placeholder="Tulis namamu..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-body focus:outline-none focus:border-emerald-500 text-charcoal" />
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-heading font-bold text-charcoal/60 uppercase">Asal Sekolah</label>
+                                <input type="text" id="pledgeSchoolInput" placeholder="Nama sekolahmu..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-body focus:outline-none focus:border-emerald-500 text-charcoal" />
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-heading font-bold text-charcoal/60 uppercase">Aspirasi Saya</label>
+                                <textarea id="pledgeTextInput" rows="3" placeholder="Saya berkomitmen untuk menggunakan sepeda..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-body focus:outline-none focus:border-emerald-500 text-charcoal"></textarea>
+                            </div>
+                            <button onclick="publishNewStudentPledge()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-extrabold text-xs tracking-wider uppercase rounded-xl transition-all shadow-md flex items-center justify-center gap-2"><i class="fa-solid fa-feather-pointed"></i> Tempel Aspirasi</button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 rounded-3xl border border-charcoal/5 shadow-soft bg-emerald-50/20 flex flex-col overflow-hidden">
+                        <div class="p-4 bg-emerald-100 border-b border-emerald-200 flex items-center justify-between">
+                            <span class="font-heading font-extrabold text-xs text-emerald-800 uppercase tracking-wider">Mading Aspirasi Surabaya</span>
+                            <span class="px-2.5 py-0.5 rounded bg-emerald-200 text-emerald-800 text-[9px] font-mono">Live Wall</span>
+                        </div>
+                        <div id="pledgeBoardContainer" class="p-6 space-y-4 overflow-y-auto max-h-[360px] text-left flex-1">
+                            <div class="p-4 rounded-2xl bg-white border border-slate-100 space-y-1 shadow-sm">
+                                <p class="text-xs text-charcoal font-body italic leading-relaxed">"Saya berkomitmen untuk beralih menggunakan bus Suroboyo guna menekan pekatnya polutan PM2.5 di udara sore!"</p>
+                                <div class="flex justify-between items-center text-[10px] font-heading font-bold text-emerald-600 uppercase">
+                                    <span>- Rizky (SMA Negeri Surabaya)</span>
+                                    <span>Terverifikasi</span>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white border border-slate-100 space-y-1 shadow-sm">
+                                <p class="text-xs text-charcoal font-body italic leading-relaxed">"Menanam bibit pohon pelindung di pekarangan rumah agar bisa menyerap polutan debu."</p>
+                                <div class="flex justify-between items-center text-[10px] font-heading font-bold text-emerald-600 uppercase">
+                                    <span>- Syafira (SMP Surabaya Barat)</span>
+                                    <span>Terverifikasi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============ TENTANG KAMI ============ -->
+    <section id="tentang-kami" class="py-24 bg-white relative overflow-hidden border-t border-slate-100">
+        <div class="absolute -top-10 -left-10 w-48 h-48 bg-cottonPink/10 rounded-full blob-bg pointer-events-none"></div>
+        <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-sunsetPeach/10 rounded-full blob-bg pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-electricPink font-heading font-black tracking-widest text-xs uppercase bg-pink-100 px-4 py-1.5 rounded-full">Kolaborasi & Pengembang</span>
+                <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-charcoal mt-4 uppercase">PROFIL TIM SKY-LENS</h2>
+                <p class="text-charcoal/70 mt-3 text-sm font-body">Inovasi pembelajaran fisika optik berbasis riset dan kepedulian lingkungan oleh sivitas akademika Universitas Negeri Surabaya.</p>
+            </div>
+
+            <div class="max-w-xl mx-auto mb-16">
+                <div class="p-8 rounded-[36px] bg-gradient-to-tr from-[#F0F4F8] to-[#E0F2FE] border-2 border-white shadow-soft relative overflow-hidden flex flex-col sm:flex-row items-center gap-6">
+                    <div class="absolute top-3 right-4 px-3 py-1 rounded-full bg-sky-200 text-sky-800 font-heading font-bold text-[9px] tracking-wider uppercase">Dosen Pembimbing</div>
+                    <div class="w-24 h-24 rounded-2xl bg-white p-1 shadow-md flex-shrink-0 overflow-hidden">
+                        <img src="https://placehold.co/150x150/00B0FF/FFFFFF?text=Dosen" class="w-full h-full object-cover rounded-xl" alt="Dosen Pembimbing UNESA" onerror="this.src='https://placehold.co/150x150/00B0FF/FFFFFF?text=Dosen'">
+                    </div>
+                    <div class="text-left space-y-2">
+                        <h4 class="font-heading font-black text-xl text-charcoal leading-none uppercase">Dr. Oka Saputra, M.Pd.</h4>
+                        <p class="text-xs font-body font-semibold text-sky-600 uppercase tracking-wider">Pendidikan Fisika - UNESA</p>
+                        <p class="text-xs text-charcoal/70 leading-relaxed font-body">
+                            Membimbing integrasi fisis pedagogis, akurasi konsep hamburan optik, dan pengawasan metodologi scaffolding kognitif.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <div class="p-6 rounded-[32px] bg-white border-2 border-slate-100 hover:border-cottonPink transition-all duration-300 shadow-soft flex flex-col justify-between items-center text-center card-pop">
+                    <div class="space-y-4">
+                        <div class="w-20 h-20 rounded-2xl bg-cottonPink/20 p-1 shadow-inner overflow-hidden mx-auto">
+                            <img src="https://placehold.co/150x150/FFB7B2/1A2530?text=Mhs+1" class="w-full h-full object-cover rounded-xl" alt="Mahasiswa 1" onerror="this.src='https://placehold.co/150x150/FFB7B2/1A2530?text=Mhs+1'">
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-black text-lg text-charcoal leading-tight uppercase">Shinta Alya Ramadhani</h4>
+                            <p class="text-[10px] font-body font-bold text-rose-500 uppercase tracking-widest mt-0.5">NIM: 24030184013</p>
+                            <p class="text-xs text-charcoal/50 font-body">Ketua Tim & Pengembang Sistem</p>
+                        </div>
+                        <p class="text-xs text-charcoal/70 font-body leading-relaxed">
+                            Merancang arsitektur web terintegrasi, visualisasi simulator debu aerosol, dan integrasi modul file LKPD.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 w-full text-[10px] font-heading font-bold text-slate-400">
+                        PENDIDIKAN FISIKA 2024
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-[32px] bg-white border-2 border-slate-100 hover:border-sunnyOrange transition-all duration-300 shadow-soft flex flex-col justify-between items-center text-center card-pop">
+                    <div class="space-y-4">
+                        <div class="w-20 h-20 rounded-2xl bg-amber-100 p-1 shadow-inner overflow-hidden mx-auto">
+                            <img src="https://placehold.co/150x150/FFDAC1/1A2530?text=Mhs+2" class="w-full h-full object-cover rounded-xl" alt="Mahasiswa 2" onerror="this.src='https://placehold.co/150x150/FFDAC1/1A2530?text=Mhs+2'">
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-black text-lg text-charcoal leading-tight uppercase">Difa Pramudita Maritza</h4>
+                            <p class="text-[10px] font-body font-bold text-amber-600 uppercase tracking-widest mt-0.5">NIM: 24030184026</p>
+                            <p class="text-xs text-charcoal/50 font-body">Desainer Instruksional & Kurikulum</p>
+                        </div>
+                        <p class="text-xs text-charcoal/70 font-body leading-relaxed">
+                            Menyusun narasi skenario Kuis HOTS berbasis kearifan lokal Surabaya dan merumuskan bank pertanyaan scaffolding AI.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 w-full text-[10px] font-heading font-bold text-slate-400">
+                        PENDIDIKAN FISIKA 2024
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-[32px] bg-white border-2 border-slate-100 hover:border-[#00B0FF] transition-all duration-300 shadow-soft flex flex-col justify-between items-center text-center card-pop">
+                    <div class="space-y-4">
+                        <div class="w-20 h-20 rounded-2xl bg-sky-100 p-1 shadow-inner overflow-hidden mx-auto">
+                            <img src="https://placehold.co/150x150/BEE3F8/1A2530?text=Mhs+3" class="w-full h-full object-cover rounded-xl" alt="Mahasiswa 3" onerror="this.src='https://placehold.co/150x150/BEE3F8/1A2530?text=Mhs+3'">
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-black text-lg text-charcoal leading-tight uppercase">Adillah Ilma Ullinuha</h4>
+                            <p class="text-[10px] font-body font-bold text-sky-600 uppercase tracking-widest mt-0.5">NIM: 24030184108</p>
+                            <p class="text-xs text-charcoal/50 font-body">Analis Visual & Sensor Web-AR</p>
+                        </div>
+                        <p class="text-xs text-charcoal/70 font-body leading-relaxed">
+                            Merancang sensor spektrum visual Web-AR, simulasi rasio Rayleigh/Mie, serta validasi visual pop-art kota.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 w-full text-[10px] font-heading font-bold text-slate-400">
+                        PENDIDIKAN FISIKA 2024
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="max-w-4xl mx-auto mt-16 p-8 rounded-[40px] bg-slate-50 border border-slate-100 text-center space-y-4">
+                <h4 class="font-heading font-black text-xl text-charcoal uppercase tracking-wider">VISI TEKNOLOGI INSTRUKSIONAL TIM SKY-LENS</h4>
+                <p class="text-xs text-charcoal/70 leading-relaxed font-body max-w-2xl mx-auto">
+                    Sebagai akademisi Pendidikan Fisika UNESA, kami mendedikasikan platform interaktif ini untuk mereduksi kejenuhan belajar fisika. Kami memformulasikan kembali pemahaman optik atmosfer agar bersinergi kuat dengan penanaman kepedulian ekologis siswa terhadap atmosfer kota tercinta, Surabaya.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-gradient-to-br from-[#E0F2FE] via-[#F0F9FF] to-[#E0F2FE] text-slate-800 pt-16 pb-12 relative overflow-hidden border-t border-sky-200/50">
+        <div class="absolute inset-0 bg-[radial-gradient(at_0%_100%,rgba(0,176,255,0.06)_0,transparent_50%)] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+                
+                <div class="md:col-span-5 space-y-4 text-left">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-white text-[#00B0FF] flex items-center justify-center shadow-md border border-sky-100">
+                            <i class="fa-solid fa-wind text-md"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl tracking-tight text-slate-800">SKY-<span class="text-sky-600">LENS</span></span>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-xs text-slate-600 font-body leading-relaxed max-w-sm">
+                            Platform interaktif pembelajaran fisika optik atmosfer berbasis kearifan lokal Surabaya.
+                        </p>
+                        <div class="pt-3 border-t border-sky-200/50 mt-4 text-[11px] text-slate-500 font-body space-y-1">
+                            <p class="font-semibold text-slate-700 uppercase font-heading tracking-wider">Universitas Negeri Surabaya</p>
+                            <p>Fakultas Matematika dan Ilmu Pengetahuan Alam</p>
+                            <p>Program Studi Pendidikan Fisika</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 text-left">
+                    <h5 class="font-heading font-extrabold text-xs tracking-wider uppercase text-sky-700 mb-4">Navigasi</h5>
+                    <ul class="space-y-2 text-xs text-slate-600 font-body">
+                        <li><a href="#beranda" class="hover:text-sky-600 transition-colors">Beranda</a></li>
+                        <li><a href="#spot-difference" class="hover:text-sky-600 transition-colors">Eksplorasi Hamburan</a></li>
+                        <li><a href="#eksplorasi-mendalam" class="hover:text-sky-600 transition-colors">Eksplorasi Mendalam</a></li>
+                        <li><a href="#gateways" class="hover:text-sky-600 transition-colors">Special Gateway</a></li>
+                        <li><a href="#playground" class="hover:text-sky-600 transition-colors">Laboratorium Aktif</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 text-left">
+                    <h5 class="font-heading font-extrabold text-xs tracking-wider uppercase text-sky-700 mb-4">Hubungi Kami</h5>
+                    <ul class="space-y-2 text-xs text-slate-600 font-body">
+                        <li>
+                            <i class="fa-solid fa-envelope mr-1.5 text-sky-600"></i> 
+                            <a href="mailto:24030184013@mhs.unesa.ac.id" class="underline hover:text-sky-800 transition-colors">24030184013@mhs.unesa.ac.id</a>
+                        </li>
+                        <li><i class="fa-solid fa-location-dot mr-1.5 text-sky-600"></i> Surabaya, Jawa Timur, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-sky-200/50 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-4">
+                <p class="font-body">&copy; 2026 Sky-Lens Surabaya. Universitas Negeri Surabaya - Pendidikan Fisika.</p>
+                <div class="flex gap-4 font-heading font-bold uppercase text-slate-700">
+                    <a href="#" class="hover:text-sky-600 transition-colors">Ketentuan</a>
+                    <a href="#" class="hover:text-sky-600 transition-colors">Kebijakan Privasi</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 px-5 py-3 rounded-2xl bg-charcoal text-white text-xs font-body font-bold shadow-2xl transition-all duration-300 transform translate-y-24 opacity-0 z-50 flex items-center gap-2.5 border border-white/10">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+        <span id="toastMessage">Laporan berhasil disimpan!</span>
+    </div>
+
+    <!-- ============ THREE.JS 3D ENGINE ============ -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        // ============================================
+        // 3D SCENE SETUP
+        // ============================================
+        const container = document.getElementById('three-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x1a2332);
+        scene.fog = new THREE.FogExp2(0x1a2332, 0.008);
+
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.set(12, 8, 14);
+        camera.lookAt(0, 0.8, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.2;
+        container.appendChild(renderer.domElement);
+
+        // Controls
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.target.set(0, 0.8, 0);
+        controls.maxPolarAngle = Math.PI / 2.1;
+        controls.minDistance = 4;
+        controls.maxDistance = 30;
+        controls.autoRotate = false;
+        controls.autoRotateSpeed = 0.8;
+
+        // Expose controls globally
+        window.threeControls = controls;
+        window.threeCamera = camera;
+
+        // ============================================
+        // LIGHTING
+        // ============================================
+        const ambientLight = new THREE.AmbientLight(0x445566, 0.4);
+        scene.add(ambientLight);
+
+        const sunColor = new THREE.Color(0xffdd77);
+        const sunPos = new THREE.Vector3(-8, 12, 6);
+
+        const sunLight = new THREE.DirectionalLight(sunColor, 1.4);
+        sunLight.position.copy(sunPos);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.width = 2048;
+        sunLight.shadow.mapSize.height = 2048;
+        sunLight.shadow.camera.near = 0.5;
+        sunLight.shadow.camera.far = 40;
+        sunLight.shadow.camera.left = -16;
+        sunLight.shadow.camera.right = 16;
+        sunLight.shadow.camera.top = 16;
+        sunLight.shadow.camera.bottom = -16;
+        scene.add(sunLight);
+        scene.add(sunLight.target);
+
+        // Sun visual
+        const sunGeo = new THREE.SphereGeometry(0.6, 24, 24);
+        const sunMat = new THREE.MeshBasicMaterial({ color: sunColor });
+        const sunMesh = new THREE.Mesh(sunGeo, sunMat);
+        sunMesh.position.copy(sunPos);
+        scene.add(sunMesh);
+
+        // Sun Glow
+        function createGlowTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+            grad.addColorStop(0, 'rgba(255, 235, 200, 1)');
+            grad.addColorStop(0.15, 'rgba(255, 220, 150, 0.8)');
+            grad.addColorStop(0.4, 'rgba(255, 200, 100, 0.3)');
+            grad.addColorStop(0.7, 'rgba(255, 180, 60, 0.1)');
+            grad.addColorStop(1, 'rgba(255, 150, 0, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 256, 256);
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        const glowMat = new THREE.SpriteMaterial({
+            map: createGlowTexture(),
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            transparent: true,
+            opacity: 0.6
+        });
+        const glowSprite = new THREE.Sprite(glowMat);
+        glowSprite.scale.set(5, 5, 1);
+        glowSprite.position.copy(sunPos);
+        scene.add(glowSprite);
+
+        const fillLight = new THREE.DirectionalLight(0xffaa66, 0.4);
+        fillLight.position.set(3, 1, -6);
+        scene.add(fillLight);
+
+        // ============================================
+        // GROUND
+        // ============================================
+        const groundGeo = new THREE.CircleGeometry(14, 48);
+        const groundMat = new THREE.MeshStandardMaterial({
+            color: 0x3a4a3a,
+            roughness: 0.9,
+            metalness: 0.0,
+            transparent: true,
+            opacity: 0.9
+        });
+        const ground = new THREE.Mesh(groundGeo, groundMat);
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -0.02;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        const grid = new THREE.GridHelper(22, 24, 0x5a7a5a, 0x4a6a4a);
+        grid.position.y = 0.001;
+        scene.add(grid);
+
+        // ============================================
+        // BUILDINGS
+        // ============================================
+        const buildings = [];
+
+        function createBuilding(w, h, d, color, x, z, hasGlass = false) {
+            const group = new THREE.Group();
+            const mat = new THREE.MeshStandardMaterial({
+                color: color,
+                roughness: hasGlass ? 0.15 : 0.75,
+                metalness: hasGlass ? 0.7 : 0.05,
+                emissive: hasGlass ? new THREE.Color(0x224466) : new THREE.Color(0x000000),
+                emissiveIntensity: hasGlass ? 0.08 : 0
+            });
+            const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+            body.position.y = h / 2;
+            body.castShadow = true;
+            body.receiveShadow = true;
+            group.add(body);
+
+            const data = { group, mainMat: mat, glassMeshes: [] };
+
+            if (hasGlass) {
+                const glassMat = new THREE.MeshStandardMaterial({
+                    color: 0x88ccff,
+                    emissive: 0x4488aa,
+                    emissiveIntensity: 0.1,
+                    transparent: true,
+                    opacity: 0.3,
+                    roughness: 0.1,
+                    metalness: 0.9
+                });
+                const count = Math.min(Math.floor(h / 0.5), 8);
+                for (let i = 0; i < count; i++) {
+                    const glass = new THREE.Mesh(
+                        new THREE.BoxGeometry(w * 0.6, 0.06, d * 0.6),
+                        glassMat.clone()
+                    );
+                    glass.position.y = 0.2 + i * 0.4;
+                    glass.castShadow = true;
+                    group.add(glass);
+                    data.glassMeshes.push({ mesh: glass, mat: glassMat });
+                }
+            }
+
+            group.position.set(x, 0, z);
+            scene.add(group);
+            buildings.push(data);
+            return group;
+        }
+
+        // High-rise glass
+        createBuilding(1.6, 4.5, 1.4, 0x4a7a9a, -3.8, -2.5, true);
+        createBuilding(1.8, 5.2, 1.6, 0x3a6a8a, 4.0, -3.0, true);
+        createBuilding(1.4, 4.0, 1.4, 0x5a8aaa, -4.8, 2.0, true);
+        createBuilding(2.0, 5.8, 1.8, 0x2a5a7a, 4.8, 2.5, true);
+        createBuilding(1.4, 4.5, 1.4, 0x4a7a8a, -2.8, 4.2, true);
+        createBuilding(1.6, 4.8, 1.6, 0x3a6a7a, 3.0, -4.5, true);
+
+        // Medium buildings
+        createBuilding(1.2, 2.8, 1.2, 0xc7b09a, -2.0, -3.8);
+        createBuilding(1.0, 2.0, 1.0, 0xad8b70, -0.8, -4.8);
+        createBuilding(1.8, 3.5, 1.8, 0xbfa68a, 2.2, -4.2);
+        createBuilding(1.2, 2.5, 1.2, 0xd4b99a, -5.0, -0.8);
+        createBuilding(0.9, 2.0, 0.9, 0x9e846b, 5.2, -1.0);
+        createBuilding(2.0, 3.8, 1.4, 0xbd9f80, -2.5, 3.2);
+        createBuilding(1.5, 2.8, 1.5, 0xac8d72, 3.5, 3.5);
+        createBuilding(1.0, 2.0, 1.0, 0x9f846a, 0.5, 4.8);
+
+        // Small buildings
+        createBuilding(0.7, 1.2, 0.7, 0x8a7a6a, -5.8, -3.2);
+        createBuilding(0.6, 1.0, 0.6, 0x7a6a5a, 6.0, -2.5);
+        createBuilding(0.8, 1.5, 0.8, 0x9a8a7a, -5.5, 3.5);
+        createBuilding(0.7, 1.3, 0.7, 0x8a7a6a, 5.8, 3.0);
+
+        // Monument
+        const monMat = new THREE.MeshStandardMaterial({ color: 0xbf9f7a, roughness: 0.5, metalness: 0.15 });
+        const mon = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.9, 3.8, 8), monMat);
+        mon.position.set(0, 1.9, -2.0);
+        mon.castShadow = true;
+        mon.receiveShadow = true;
+        scene.add(mon);
+
+        const topMon = new THREE.Mesh(
+            new THREE.ConeGeometry(0.8, 0.8, 8),
+            new THREE.MeshStandardMaterial({ color: 0xd9b382, roughness: 0.4, metalness: 0.2 })
+        );
+        topMon.position.set(0, 4.3, -2.0);
+        topMon.castShadow = true;
+        topMon.receiveShadow = true;
+        scene.add(topMon);
+
+        // ============================================
+        // TREES
+        // ============================================
+        function createTree(x, z) {
+            const group = new THREE.Group();
+            const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4c2a, roughness: 0.9 });
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.22, 0.8), trunkMat);
+            trunk.position.y = 0.4;
+            trunk.castShadow = true;
+            trunk.receiveShadow = true;
+            group.add(trunk);
+
+            const leafMat = new THREE.MeshStandardMaterial({ color: 0x3f7840, roughness: 0.8 });
+            const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.7, 0.7, 6), leafMat);
+            leaf.position.y = 1.1;
+            leaf.castShadow = true;
+            leaf.receiveShadow = true;
+            group.add(leaf);
+
+            group.position.set(x, 0, z);
+            scene.add(group);
+            return group;
+        }
+
+        const treePositions = [
+            [-4.8, -1.2], [5.0, 0.5], [-1.5, 5.0], [1.8, -5.2],
+            [-6.0, 2.0], [5.5, -1.8], [-3.5, -4.0], [4.0, 4.2]
+        ];
+        treePositions.forEach(p => createTree(p[0], p[1]));
+
+        // ============================================
+        // VEHICLES
+        // ============================================
+        const vehicles = [];
+
+        function createVehicle(color, x, z, scale = 0.4) {
+            const group = new THREE.Group();
+            const bodyMat = new THREE.MeshStandardMaterial({ color, roughness: 0.7 });
+            const body = new THREE.Mesh(new THREE.BoxGeometry(1.0 * scale, 0.3 * scale, 0.6 * scale), bodyMat);
+            body.position.y = 0.15 * scale;
+            body.castShadow = true;
+            body.receiveShadow = true;
+            group.add(body);
+
+            const cabMat = new THREE.MeshStandardMaterial({ color: 0x3a4a5a, roughness: 0.8 });
+            const cab = new THREE.Mesh(new THREE.BoxGeometry(0.4 * scale, 0.25 * scale, 0.5 * scale), cabMat);
+            cab.position.set(0.25 * scale, 0.35 * scale, 0);
+            cab.castShadow = true;
+            cab.receiveShadow = true;
+            group.add(cab);
+
+            const wheelMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.9 });
+            const wPos = [[-0.3, 0.06, 0.35], [0.3, 0.06, 0.35], [-0.3, 0.06, -0.35], [0.3, 0.06, -0.35]];
+            wPos.forEach(p => {
+                const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * scale, 0.1 * scale, 0.06 * scale, 8), wheelMat);
+                wheel.rotation.x = Math.PI / 2;
+                wheel.position.set(p[0] * scale, p[1] * scale, p[2] * scale);
+                wheel.castShadow = true;
+                wheel.receiveShadow = true;
+                group.add(wheel);
+            });
+
+            group.position.set(x, 0.04, z);
+            group.rotation.y = Math.random() * Math.PI * 2;
+            scene.add(group);
+            return group;
+        }
+
+        const vColors = [0xc0392b, 0x2980b9, 0xf39c12, 0x27ae60, 0x8e44ad, 0xd35400, 0x2c3e50, 0xe67e22];
+        for (let i = 0; i < 20; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 2.0 + Math.random() * 6;
+            const x = Math.cos(angle) * radius;
+            const z = Math.sin(angle) * radius;
+            const col = vColors[Math.floor(Math.random() * vColors.length)];
+            const v = createVehicle(col, x, z, 0.25 + Math.random() * 0.25);
+            vehicles.push({
+                mesh: v,
+                angle: angle,
+                radius: radius,
+                speed: 0.002 + Math.random() * 0.007,
+                offsetY: 0.04
+            });
+        }
+
+        // ============================================
+        // PARTICLES (Aerosol)
+        // ============================================
+        const PARTICLE_COUNT = 600;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(PARTICLE_COUNT * 3);
+        const pCol = new Float32Array(PARTICLE_COUNT * 3);
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            const r = 1.5 + Math.random() * 8;
+            const theta = Math.random() * Math.PI * 2;
+            pPos[i*3] = Math.cos(theta) * r;
+            pPos[i*3+1] = 0.1 + Math.random() * 3.5;
+            pPos[i*3+2] = Math.sin(theta) * r;
+            const c = 0.4 + Math.random() * 0.4;
+            pCol[i*3] = c + 0.2;
+            pCol[i*3+1] = c;
+            pCol[i*3+2] = c - 0.1;
+        }
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+
+        const pMat = new THREE.PointsMaterial({
+            size: 0.25,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.5,
+            blending: THREE.NormalBlending,
+            depthWrite: false,
+            sizeAttenuation: true
+        });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        const pPosAttr = pGeo.attributes.position;
+        const pColAttr = pGeo.attributes.color;
+
+        // ============================================
+        // SKY SPHERE
+        // ============================================
+        const skyGeo2 = new THREE.SphereGeometry(60, 32, 32);
+        const skyMat2 = new THREE.MeshBasicMaterial({
+            color: 0x1a2332,
+            side: THREE.BackSide
+        });
+        const skyMesh = new THREE.Mesh(skyGeo2, skyMat2);
+        scene.add(skyMesh);
+
+        // ============================================
+        // THREE.JS UI CONNECTION
+        // ============================================
+        const threeSlider = document.getElementById('threeSlider');
+        const threeSliderVal = document.getElementById('three-slider-value');
+        const threeStatusLabel = document.getElementById('three-status-label');
+
+        // Expose functions globally
+        window.setThreePreset = function(preset) {
+            let val;
+            const btnR = document.getElementById('three-btn-rayleigh');
+            const btnM = document.getElementById('three-btn-mie');
+            const btnP = document.getElementById('three-btn-pollution');
+            
+            btnR.className = '';
+            btnM.className = '';
+            btnP.className = '';
+
+            if (preset === 'rayleigh') {
+                val = 0.5;
+                btnR.className = 'active-rayleigh';
+            } else if (preset === 'mie') {
+                val = 4.5;
+                btnM.className = 'active-mie';
+            } else if (preset === 'pollution') {
+                val = 9.0;
+                btnP.className = 'active-pollution';
+            }
+            
+            threeSlider.value = val;
+            updateThreeAtmosphere(val);
+        };
+
+        window.resetThreeCamera = function() {
+            camera.position.set(12, 8, 14);
+            controls.target.set(0, 0.8, 0);
+            controls.update();
+        };
+
+        window.toggleThreeAutoRotate = function() {
+            controls.autoRotate = !controls.autoRotate;
+        };
+
+        function updateThreeAtmosphere(val) {
+            const v = parseFloat(val);
+            threeSliderVal.textContent = v.toFixed(1);
+
+            let skyColor, fogColor, particleOpacity;
+            let darkness = 0;
+            let status = '';
+
+            if (v <= 2) {
+                const t = v / 2;
+                skyColor = new THREE.Color(0x1a3a5a).lerp(new THREE.Color(0x2a4a6a), t);
+                fogColor = new THREE.Color(0x1a2a3a);
+                particleOpacity = 0.05 + t * 0.15;
+                darkness = 0;
+                status = '🌤 BERSIH';
+            } else if (v <= 7) {
+                const t = (v - 2) / 5;
+                skyColor = new THREE.Color(0x2a4a6a).lerp(new THREE.Color(0x8a4a2a), t);
+                fogColor = new THREE.Color(0x3a3a3a).lerp(new THREE.Color(0x5a3a2a), t);
+                particleOpacity = 0.2 + t * 0.35;
+                darkness = t * 0.3;
+                status = '🌫 MODERATE';
+            } else {
+                const t = (v - 7) / 3;
+                skyColor = new THREE.Color(0x8a4a2a).lerp(new THREE.Color(0x4a1a0a), t);
+                fogColor = new THREE.Color(0x5a3a2a).lerp(new THREE.Color(0x3a1a0a), t);
+                particleOpacity = 0.55 + t * 0.4;
+                darkness = 0.3 + t * 0.5;
+                status = '🔥 POLUSI TINGGI';
+            }
+
+            skyMesh.material.color.copy(skyColor);
+            scene.background = skyColor;
+            scene.fog.color.copy(fogColor);
+
+            pMat.opacity = Math.min(particleOpacity, 0.95);
+
+            ambientLight.intensity = 0.4 - darkness * 0.3;
+            ambientLight.color.setHSL(0.08, 0.2, 0.3 - darkness * 0.1);
+
+            const dim = 1 - darkness * 0.5;
+            const red = darkness * 0.3;
+
+            buildings.forEach(b => {
+                const base = b.mainMat.color.clone();
+                const dark = base.clone().multiplyScalar(dim);
+                dark.r += red * 0.2;
+                dark.g -= red * 0.1;
+                dark.b -= red * 0.15;
+                b.mainMat.color.copy(dark);
+
+                b.glassMeshes.forEach(g => {
+                    const gBase = new THREE.Color(0x88ccff);
+                    const gDark = gBase.clone().multiplyScalar(0.7 + (1 - dim) * 0.5);
+                    gDark.r += red * 0.3;
+                    gDark.g -= red * 0.2;
+                    g.mat.color.copy(gDark);
+                });
+            });
+
+            const colors = pColAttr.array;
+            const baseC = new THREE.Color(0xcc8844);
+            const highC = new THREE.Color(0xdd5533);
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                const mix = Math.min(1, v / 8);
+                const c = baseC.clone().lerp(highC, mix);
+                colors[i*3] = c.r * (0.5 + Math.random() * 0.5);
+                colors[i*3+1] = c.g * (0.5 + Math.random() * 0.5);
+                colors[i*3+2] = c.b * (0.5 + Math.random() * 0.5);
+            }
+            pColAttr.needsUpdate = true;
+
+            threeStatusLabel.textContent = status;
+        }
+
+        threeSlider.addEventListener('input', (e) => updateThreeAtmosphere(e.target.value));
+        updateThreeAtmosphere(threeSlider.value);
+
+        // ============================================
+        // ANIMATION LOOP
+        // ============================================
+        let time = 0;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.01;
+
+            vehicles.forEach(v => {
+                v.angle += v.speed;
+                v.mesh.position.set(
+                    Math.cos(v.angle) * v.radius,
+                    v.offsetY,
+                    Math.sin(v.angle) * v.radius
+                );
+                v.mesh.rotation.y = -v.angle + Math.PI / 2;
+            });
+
+            const pos = pPosAttr.array;
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                pos[i*3] += (Math.random() - 0.5) * 0.012;
+                pos[i*3+1] += (Math.random() - 0.5) * 0.008;
+                pos[i*3+2] += (Math.random() - 0.5) * 0.012;
+
+                const x = pos[i*3];
+                const z = pos[i*3+2];
+                const dist = Math.sqrt(x*x + z*z);
+                if (dist > 9.5) {
+                    pos[i*3] *= 0.99;
+                    pos[i*3+2] *= 0.99;
+                }
+                if (pos[i*3+1] > 3.8) pos[i*3+1] = 0.1;
+                if (pos[i*3+1] < 0.05) pos[i*3+1] = 0.3;
+            }
+            pPosAttr.needsUpdate = true;
+
+            glowSprite.material.opacity = 0.5 + Math.sin(time * 0.5) * 0.1;
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // ============================================
+        // RESIZE
+        // ============================================
+        const resizeObserver = new ResizeObserver(() => {
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        });
+        resizeObserver.observe(container);
+
+        console.log('🌆 Sky-Lens 3D Diorama Surabaya siap!');
+    </script>
+
+    <!-- ============ JAVASCRIPT (UI & INTERAKSI) ============ -->
+    <script>
+        // =========================================
+        // FUNGSI UI GLOBAL
+        // =========================================
+
+        // --- Navigasi Tab Playground ---
+        function activatePlaygroundZone(zoneName) {
+            const el = document.getElementById('playground');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+            switchZoneTab(zoneName);
+        }
+
+        function switchZoneTab(zoneName) {
+            const contents = document.querySelectorAll('.zone-content');
+            contents.forEach(el => el.classList.add('hidden'));
+
+            const targetContent = document.getElementById(`zone-${zoneName}`);
+            if (targetContent) {
+                targetContent.classList.remove('hidden');
+            }
+
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(btn => {
+                btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs font-body font-bold tracking-wider uppercase transition-all text-charcoal/60 hover:text-charcoal';
+            });
+
+            const activeBtn = document.getElementById(`tabBtn-${zoneName}`);
+            if (activeBtn) {
+                const colorMap = {
+                    'ar': 'active-ar',
+                    'ai': 'active-ai',
+                    'lkpd': 'active-lkpd',
+                    'quiz': 'active-quiz',
+                    'refleksi': 'active-refleksi'
+                };
+                activeBtn.className = `tab-btn px-4 py-2.5 rounded-xl text-xs font-body font-bold tracking-wider uppercase transition-all ${colorMap[zoneName] || ''}`;
+            }
+        }
+
+        // --- Tab Teori ---
+        function switchTeoriTab(teoriName) {
+            const contents = document.querySelectorAll('.teori-content-block');
+            contents.forEach(el => el.classList.add('hidden'));
+
+            const targetContent = document.getElementById(`teoriContent-${teoriName}`);
+            if (targetContent) {
+                targetContent.classList.remove('hidden');
+            }
+
+            const btns = document.querySelectorAll('.teori-tab-btn');
+            btns.forEach(btn => {
+                btn.className = 'teori-tab-btn p-5 rounded-2xl bg-white border-2 border-transparent text-left transition-all shadow-soft flex items-start gap-4';
+            });
+
+            const activeBtn = document.getElementById(`teoriTab-${teoriName}`);
+            if (activeBtn) {
+                const borderMap = {
+                    'rayleigh': 'border-sky-400',
+                    'mie': 'border-sunnyOrange',
+                    'lintasan': 'border-pink-400'
+                };
+                activeBtn.className = `teori-tab-btn p-5 rounded-2xl bg-white border-2 ${borderMap[teoriName] || 'border-sky-400'} text-left transition-all shadow-soft flex items-start gap-4`;
+            }
+        }
+
+        // --- AQI Widget ---
+        function setLiveAQI(status) {
+            const icon = document.getElementById('aqiIconContainer');
+            const desc = document.getElementById('aqiStatusText');
+            const badge = document.getElementById('aqiBadge');
+
+            if (!icon || !desc || !badge) return;
+
+            if (status === 'sehat') {
+                icon.innerHTML = '<i class="fa-solid fa-cloud-sun text-emerald-500 animate-bounce"></i>';
+                icon.className = 'w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-2xl';
+                desc.textContent = 'Atmosfer Jernih: Hamburan Rayleigh menyajikan degradasi biru-pink yang sehat.';
+                badge.textContent = 'AQI: SEHAT';
+                badge.className = 'inline-block mt-1 px-3 py-0.5 rounded-full text-[10px] font-heading font-bold bg-emerald-500 text-white';
+                showToast("Kualitas udara diubah menjadi Sehat", "success");
+            } else if (status === 'sedang') {
+                icon.innerHTML = '<i class="fa-solid fa-smog text-sunnyOrange animate-bounce"></i>';
+                icon.className = 'w-14 h-14 rounded-2xl bg-sunsetPeach/40 flex items-center justify-center text-2xl';
+                desc.textContent = 'Banyak partikel aerosol debu melayang bebas di atas atmosfer kota.';
+                badge.textContent = 'AQI: SEDANG';
+                badge.className = 'inline-block mt-1 px-3 py-0.5 rounded-full text-[10px] font-heading font-bold bg-sunnyOrange text-white';
+                showToast("Kualitas udara diubah menjadi Sedang", "success");
+            } else if (status === 'kritis') {
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-red-500 animate-bounce"></i>';
+                icon.className = 'w-14 h-14 rounded-2xl bg-red-100 flex items-center justify-center text-2xl';
+                desc.textContent = 'Tingkat emisi berbahaya: Partikel padat PM2.5 memicu Hamburan Mie kusam.';
+                badge.textContent = 'AQI: BERBAHAYA';
+                badge.className = 'inline-block mt-1 px-3 py-0.5 rounded-full text-[10px] font-heading font-bold bg-red-500 text-white';
+                showToast("Kualitas udara diubah menjadi Berbahaya!", "warning");
+            }
+        }
+
+        // --- Web-AR Simulation (Legacy) ---
+        let isArCamActive = false;
+
+        function toggleMockArCam() {
+            const overlay = document.getElementById('arCamInactiveOverlay');
+            const view = document.getElementById('arCamActiveView');
+            const btn = document.getElementById('arCamBtn');
+
+            if (!overlay || !view || !btn) return;
+
+            isArCamActive = !isArCamActive;
+
+            if (isArCamActive) {
+                overlay.classList.add('hidden');
+                view.classList.remove('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-video-slash mr-2"></i> Putuskan Kamera AR`;
+                btn.className = 'px-6 py-3 rounded-full bg-charcoal text-white font-heading font-extrabold text-sm tracking-widest uppercase hover:bg-slate-800 transition-all shadow';
+                showToast("Kamera simulator AR berhasil terhubung!", "success");
+            } else {
+                overlay.classList.remove('hidden');
+                view.classList.add('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-video mr-2"></i> Hubungkan Kamera AR`;
+                btn.className = 'px-6 py-3 rounded-full bg-sunnyOrange text-white font-heading font-extrabold text-sm tracking-widest uppercase hover:bg-orange-600 transition-all shadow-md';
+            }
+        }
+
+        function setArFilterVal(filter) {
+            const mie = document.getElementById('arMiePct');
+            const red = document.getElementById('arRedPct');
+            const ray = document.getElementById('arRayPct');
+            const display = document.getElementById('arCamActiveView');
+            const wlText = document.getElementById('arWavelengthDetectText');
+
+            if (!mie || !red || !ray || !display || !wlText) return;
+
+            if (filter === 'sehat') {
+                mie.textContent = '8%';
+                red.textContent = '12%';
+                ray.textContent = '80%';
+                display.style.background = 'linear-gradient(to top right, #38BDF8, #F472B6, #FFF1F2)';
+                wlText.textContent = '450 nm (Rayleigh Biru Sehat)';
+                wlText.className = 'text-xs font-heading font-extrabold text-[#0284C7]';
+                showToast("Sensor optik mendeteksi Rayleigh scattering dominan.", "success");
+            } else {
+                mie.textContent = '78%';
+                red.textContent = '17%';
+                ray.textContent = '5%';
+                display.style.background = 'linear-gradient(to top right, #EA580C, #9A3412, #1E293B)';
+                wlText.textContent = '680 nm (Hamburan Mie Jingga Polusi)';
+                wlText.className = 'text-xs font-heading font-extrabold text-orange-600';
+                showToast("Sensor optik mendeteksi akumulasi partikel debu tinggi.", "warning");
+            }
+        }
+
+        // --- AI Chat ---
+        function preloadAiPrompt(text) {
+            const field = document.getElementById('aiUserInputField');
+            if (field) {
+                field.value = text;
+                handleAiSendMessage(new Event('submit'));
+            }
+        }
+
+        function askAiCriticalPrompt() {
+            activatePlaygroundZone('ai');
+            const field = document.getElementById('aiUserInputField');
+            if (field) {
+                field.value = "Kenapa langit oranye di puncak gunung yang bersih berbeda dengan langit oranye berpolusi di Surabaya?";
+                setTimeout(() => {
+                    handleAiSendMessage(new Event('submit'));
+                }, 600);
+            }
+        }
+
+        function handleAiSendMessage(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById('aiUserInputField');
+            if (!input) return;
+            
+            const userMsg = input.value.trim();
+            if (!userMsg) return;
+
+            renderBubble(userMsg, 'user');
+            input.value = '';
+
+            setTimeout(() => {
+                let aiReply = "";
+                const normalized = userMsg.toLowerCase();
+
+                if (normalized.includes('gunung') && normalized.includes('surabaya')) {
+                    aiReply = "Wow, kamu menganalisis teka-teki yang sangat menantang! Di puncak gunung yang bersih, warna jingga kemerahan terjadi murni karena lintasan atmosfer yang teramat panjang saat matahari terbit/terbenam. Ini didominasi oleh Hamburan Rayleigh, di mana semua spektrum cahaya biru dengan panjang gelombang pendek sudah habis dihamburkan di wilayah lain, menyisakan berkas merah-oranye yang murni dan tajam mencapai matamu. Sementara di Surabaya yang padat debu mikro & PM2.5, warna oranye pekat tersebut didorong oleh Hamburan Mie. Aerosol partikel polutan yang besar memantulkan dan mendispersikan semua cahaya ke segala arah, melahirkan rona oranye baur yang kusam dan berkabut. Keren sekali rasa ingin tahumu! Coba bandingkan kedua teori ini di tab 'Eksplorasi Mendalam'!";
+                } else if (normalized.includes('polusi') || normalized.includes('pm2.5') || normalized.includes('langit')) {
+                    aiReply = "Pertanyaan yang sangat bagus! Partikel polusi padat seperti PM2.5 berukuran relatif besar. Kira-kira jika ukuran partikel tersebut setara atau lebih besar dari panjang gelombang cahaya tampak, apakah ia akan menghalangi cahaya biru yang pendek atau menyebarkan cahaya jingga gelombang panjang? Coba pikirkan hubungannya!";
+                } else if (normalized.includes('mie') || normalized.includes('rayleigh')) {
+                    aiReply = "Tepat sekali, Anda sedang membandingkan dua jenis hamburan. Hamburan Rayleigh terjadi pada molekul gas yang jauh lebih kecil dari panjang gelombang cahaya. Nah, jika di udara Surabaya dipenuhi debu kasar berdiameter mikro, hamburan manakah yang dominan membelokkan cahaya matahari sore kita?";
+                } else {
+                    aiReply = "Analisis kritis yang menarik! Untuk melihat visualisasinya secara konkret, mari kita atur konsentrasi debunya pada panel kontrol di tab **LKPD Berkas** di sebelah kanan Anda.";
+                }
+
+                renderBubble(aiReply, 'bot');
+            }, 800);
+        }
+
+        function renderBubble(text, sender) {
+            const wrapper = document.getElementById('aiChatWrapper');
+            if (!wrapper) return;
+
+            const bubble = document.createElement('div');
+
+            if (sender === 'user') {
+                bubble.className = 'flex items-start gap-3 max-w-[85%] ml-auto justify-end';
+                bubble.innerHTML = `
+                    <div class="bg-electricBlue text-white rounded-2xl rounded-tl-none px-4 py-3 shadow">
+                        <p class="text-xs font-body">${text}</p>
+                    </div>
+                `;
+            } else {
+                bubble.className = 'flex items-start gap-3 max-w-[85%]';
+                bubble.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-electricBlue/10 text-electricBlue flex items-center justify-center text-xs flex-shrink-0">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bg-slate-100 rounded-2xl rounded-tl-none px-4 py-3 border border-charcoal/5">
+                        <p class="text-xs text-charcoal font-body leading-relaxed">${text}</p>
+                    </div>
+                `;
+            }
+
+            wrapper.appendChild(bubble);
+            wrapper.scrollTop = wrapper.scrollHeight;
+        }
+
+        // --- LKPD Simulation ---
+        function updateLabSimulation(val) {
+            const sandboxContainer = document.getElementById('labSandboxDustContainer');
+            const dustLabel = document.getElementById('labDustLabel');
+            const fileAerosolVal = document.getElementById('fileAerosolVal');
+            const fileScatteringType = document.getElementById('fileScatteringType');
+
+            if (!sandboxContainer || !dustLabel || !fileAerosolVal || !fileScatteringType) return;
+
+            sandboxContainer.innerHTML = '';
+            let dustCount = 0;
+            let textLabel = '';
+            let fileScattText = '';
+            let fileAerText = '';
+
+            if (val === 1) {
+                dustCount = 4;
+                textLabel = "Murni / Sangat Bersih";
+                fileAerText = "Sangat Rendah (< 10 µg/m³)";
+                fileScattText = "Rayleigh Scattering (Biru)";
+                dustLabel.className = 'text-emerald-500 font-extrabold';
+            } else if (val === 2) {
+                dustCount = 15;
+                textLabel = "Sedang / Sedikit Berdebu";
+                fileAerText = "Sedang (~ 35 µg/m³)";
+                fileScattText = "Kombinasi Rayleigh & Mie";
+                dustLabel.className = 'text-sunnyOrange font-extrabold';
+            } else if (val === 3) {
+                dustCount = 35;
+                textLabel = "Berpolusi / Oranye Pekat";
+                fileAerText = "Tinggi (~ 120 µg/m³)";
+                fileScattText = "Mie Scattering Dominan (Oranye)";
+                dustLabel.className = 'text-orange-600 font-extrabold';
+            } else if (val === 4) {
+                dustCount = 65;
+                textLabel = "Kritis / Udara Buruk";
+                fileAerText = "Kritis (> 250 µg/m³)";
+                fileScattText = "Mie Scattering Total (Jingga Kusam)";
+                dustLabel.className = 'text-red-600 font-extrabold';
+            }
+
+            dustLabel.textContent = textLabel;
+            fileAerosolVal.textContent = fileAerText;
+            fileScatteringType.textContent = fileScattText;
+
+            for (let i = 0; i < dustCount; i++) {
+                const particle = document.createElement('div');
+                const size = Math.random() * (val * 3) + 3;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.borderRadius = '50%';
+                particle.style.backgroundColor = val > 2 ? '#FF7E40' : '#00B0FF';
+                particle.style.opacity = Math.random() * 0.6 + 0.3;
+                sandboxContainer.appendChild(particle);
+            }
+        }
+
+        // --- LKPD File ---
+        function downloadStudentFile() {
+            const studentNameEl = document.getElementById('lkpdStudentName');
+            const analysisEl = document.getElementById('lkpdStudentAnalysis');
+            const fileAerosolVal = document.getElementById('fileAerosolVal');
+            const fileScatteringType = document.getElementById('fileScatteringType');
+
+            if (!studentNameEl || !analysisEl || !fileAerosolVal || !fileScatteringType) return;
+
+            const studentName = studentNameEl.value.trim() || 'Siswa_Anonim';
+            const analysis = analysisEl.value.trim();
+
+            if (!analysis) {
+                showToast("Harap lengkapi jawaban analisis pada lembar dokumen!", "warning");
+                return;
+            }
+
+            const content = `===========================================================
+LEMBAR KERJA PESERTA DIDIK (LKPD) DIGITAL - OPTIKA ATMOSFER
+===========================================================
+Nama Siswa      : ${studentName}
+Waktu Praktikum : ${new Date().toLocaleDateString('id-ID')}
+Lokasi Simulasi : Surabaya (Atmosfer Perkotaan)
+-----------------------------------------------------------
+
+PARAMETER EKSPERIMEN:
+- Konsentrasi Aerosol PM2.5 : ${fileAerosolVal.textContent}
+- Mekanisme Hamburan Utama  : ${fileScatteringType.textContent}
+
+-----------------------------------------------------------
+HASIL ANALISIS DAN KESIMPULAN FISIKA:
+-----------------------------------------------------------
+${analysis}
+
+-----------------------------------------------------------
+Hasil LKPD ini dihasilkan melalui Platform STEM Sky-Lens Surabaya
+Menghubungkan Fisika Optik dengan Keseimbangan Lingkungan Hidup.
+===========================================================`;
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `LKPD_Optik_Atmosfer_${studentName.replace(/\s+/g, '_')}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast("Berkas LKPD berhasil diunduh!", "success");
+        }
+
+        function clearStudentFileData() {
+            const name = document.getElementById('lkpdStudentName');
+            const analysis = document.getElementById('lkpdStudentAnalysis');
+            if (name) name.value = '';
+            if (analysis) analysis.value = '';
+            showToast("Isian lembar dokumen dibersihkan.", "success");
+        }
+
+        // --- QUIZ HOTS ---
+        const quizItems = [
+            {
+                story: "Kamu berdiri di tepi dermaga Jembatan Suramadu. Alat pendeteksi partikel mengukur konsentrasi PM2.5 sangat tinggi. Sinar matahari senja tampak memerah dan membara membentang lebar melintasi jembatan. Mengapa fenomena ini terjadi secara dominan?",
+                location: "Selat Madura (Suramadu)",
+                skyGradient: "linear-gradient(to top, #EA580C, #7C2D12, #1F2937)",
+                dustLevel: "0.85",
+                question: "Pilihlah analisis fisis paling valid mengenai penyebab pembiasan/hamburan jingga pekat tersebut:",
+                options: [
+                    "Suhu panas jalanan aspal jembatan memantulkan gelombang spektrum ungu-biru kembali ke angkasa luar",
+                    "Partikel polutan PM2.5 yang melimpah berukuran lebih besar dari panjang gelombang biru, memicu hamburan Mie yang secara kuat menyebarkan warna oranye-merah ke segala arah",
+                    "Tekanan udara di atas selat laut memaksa gas Nitrogen menyerap seluruh partikel cahaya tanpa sisa",
+                    "Molekul air laut menguap dan bertransformasi menjadi prisma pembias warna Rayleigh kusam"
+                ],
+                correct: 1
+            },
+            {
+                story: "Detektif berpindah ke Tugu Pahlawan. Di bawah naungan monumen, langit senja tampak jernih dengan gradasi pink lembut yang menawan. Indikator PM2.5 menunjukkan angka yang sangat bersih.",
+                location: "Tugu Pahlawan, Surabaya Pusat",
+                skyGradient: "linear-gradient(to top, #FFB7B2, #BAE6FD, #F0F4F8)",
+                dustLevel: "0.15",
+                question: "Mengapa kombinasi warna biru dan pink lembut yang sehat ini dapat terbentuk saat atmosfer kota Surabaya jernih?",
+                options: [
+                    "Gelombang cahaya merah dihalangi total oleh struktur monumen Tugu Pahlawan",
+                    "Molekul gas nitrogen alami yang super kecil menyebarkan gelombang pendek (biru & ungu) secara efisien (Hamburan Rayleigh), sedangkan oranye redup menyusup perlahan",
+                    "Udara yang bersih menghentikan perambatan cahaya gelombang panjang sehingga hanya menyisakan spektrum biru murni",
+                    "Suhu udara kota Surabaya menurun drastis sehingga molekul debu jatuh membeku ke tanah"
+                ],
+                correct: 1
+            },
+            {
+                story: "Sebagai seorang detektif lingkungan yang kritis, kamu harus menyusun rekomendasi kebijakan untuk walikota Surabaya berdasarkan temuan optik kedua wilayah tersebut.",
+                location: "Kantor Balaikota Surabaya",
+                skyGradient: "linear-gradient(to top, #FFDAC1, #FFF1F2, #E0F2FE)",
+                dustLevel: "0.4",
+                question: "Sikap & rekomendasi kebijakan paling solutif untuk menjaga langit Surabaya tetap biru-pink bersih adalah...",
+                options: [
+                    "Mengabaikan fenomena tersebut karena langit oranye pekat justru terlihat sangat eksotis untuk tujuan pariwisata senja",
+                    "Mengurangi emisi transportasi bermotor lewat elektrifikasi & penggunaan transportasi massal guna menekan akumulasi partikel aerosol yang memicu polutan debu PM2.5",
+                    "Menyemprotkan zat kimia fluoresens di udara bebas untuk membiaskan gelombang oranye secara paksa menjadi biru",
+                    "Menyarankan warga Surabaya agar hanya bepergian di malam hari saat tidak ada sinar matahari"
+                ],
+                correct: 1
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+
+        function loadQuizItem(idx) {
+            const label = document.getElementById('quizIndexLabel');
+            const qText = document.getElementById('quizQuestionText');
+            const qStory = document.getElementById('quizStoryIntro');
+            const qLoc = document.getElementById('quizLocationLabel');
+            const qSky = document.getElementById('quizStimulusSky');
+            const qDust = document.getElementById('quizStimulusDust');
+            const wrapper = document.getElementById('quizAnswersWrapper');
+
+            if (!label || !qText || !qStory || !qLoc || !qSky || !qDust || !wrapper) return;
+
+            const item = quizItems[idx];
+            label.textContent = `Kasus ${idx + 1} dari ${quizItems.length}`;
+            qStory.textContent = `"${item.story}"`;
+            qLoc.textContent = item.location;
+            
+            qSky.style.background = item.skyGradient;
+            qDust.style.opacity = item.dustLevel;
+
+            qText.textContent = item.question;
+            wrapper.innerHTML = '';
+
+            item.options.forEach((opt, oIdx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-2xl bg-slate-50 border border-charcoal/10 hover:border-purple-600 text-xs font-body font-semibold text-charcoal/80 transition-all flex items-center justify-between";
+                btn.innerHTML = `<span>${opt}</span> <i class="fa-regular fa-circle text-charcoal/20"></i>`;
+                btn.onclick = () => selectQuizAnswer(btn, oIdx, item.correct);
+                wrapper.appendChild(btn);
+            });
+        }
+
+        function selectQuizAnswer(btn, selected, correct) {
+            const wrapper = document.getElementById('quizAnswersWrapper');
+            if (!wrapper) return;
+            
+            const btns = wrapper.querySelectorAll('button');
+            btns.forEach(b => b.disabled = true);
+
+            if (selected === correct) {
+                btn.className = "w-full text-left p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-xs font-body font-bold text-emerald-800 transition-all flex items-center justify-between";
+                btn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+                quizScore += 100;
+                
+                const scoreText = document.getElementById('quizScoreText');
+                if (scoreText) scoreText.textContent = `${quizScore} XP`;
+                
+                updateDetectiveRank(quizScore);
+                showToast("+100 XP! Analisis kasus optikmu luar biasa tepat.", "success");
+            } else {
+                btn.className = "w-full text-left p-4 rounded-2xl bg-red-50 border-2 border-red-500 text-xs font-body font-bold text-red-800 transition-all flex items-center justify-between";
+                btn.querySelector('i').className = "fa-solid fa-circle-xmark text-red-600";
+                
+                const correctBtn = btns[correct];
+                if (correctBtn) {
+                    correctBtn.className = "w-full text-left p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-xs font-body font-bold text-emerald-800 transition-all flex items-center justify-between";
+                    const correctIcon = correctBtn.querySelector('i');
+                    if (correctIcon) correctIcon.className = "fa-solid fa-circle-check text-emerald-600";
+                }
+                showToast("Jawaban kurang tepat. Periksa hamburan Rayleigh vs Mie.", "warning");
+            }
+
+            const progress = document.getElementById('quizProgressBar');
+            if (progress) {
+                const pct = ((quizIndex + 1) / quizItems.length) * 100;
+                progress.style.width = `${pct}%`;
+            }
+        }
+
+        function updateDetectiveRank(score) {
+            const rankLabel = document.getElementById('detektifRank');
+            if (!rankLabel) return;
+            if (score >= 300) {
+                rankLabel.textContent = "Detektif Agung Atmosfer";
+            } else if (score >= 200) {
+                rankLabel.textContent = "Analitis Muda";
+            } else {
+                rankLabel.textContent = "Pemula Lingkungan";
+            }
+        }
+
+        function handleNextQuizItem() {
+            if (quizIndex < quizItems.length - 1) {
+                quizIndex++;
+                loadQuizItem(quizIndex);
+            } else {
+                const container = document.getElementById('quizContainerBox');
+                const nextBtn = document.getElementById('quizNextBtn');
+                
+                if (container) {
+                    container.innerHTML = `
+                        <div class="text-center py-8 space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center text-3xl mx-auto">
+                                <i class="fa-solid fa-medal"></i>
+                            </div>
+                            <h4 class="font-heading font-black text-2xl text-charcoal uppercase leading-none">Penyelidikan Selesai!</h4>
+                            <p class="text-xs text-charcoal/60 font-body max-w-sm mx-auto">Selamat! Kamu berhasil menuntaskan seluruh investigasi kasus polusi optik di langit Surabaya.</p>
+                            <div class="inline-block px-5 py-2 rounded-full bg-purple-100 text-purple-700 font-heading font-extrabold text-sm uppercase">
+                                Skor Akhir: ${quizScore} XP
+                            </div>
+                            <div class="pt-4">
+                                <button onclick="resetHotsQuiz()" class="px-5 py-2 rounded-full bg-charcoal text-white font-heading font-bold text-xs uppercase hover:bg-slate-800 transition-all">Selesaikan Kasus Lagi</button>
+                            </div>
+                        </div>
+                    `;
+                }
+                if (nextBtn) {
+                    nextBtn.classList.add('hidden');
+                }
+            }
+        }
+
+        function resetHotsQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            
+            const scoreText = document.getElementById('quizScoreText');
+            if (scoreText) scoreText.textContent = "0 XP";
+            
+            const progress = document.getElementById('quizProgressBar');
+            if (progress) progress.style.width = "0%";
+            
+            const nextBtn = document.getElementById('quizNextBtn');
+            if (nextBtn) nextBtn.classList.remove('hidden');
+
+            const container = document.getElementById('quizContainerBox');
+            if (container) {
+                container.innerHTML = `
+                    <div class="flex justify-between items-center mb-3">
+                        <span id="quizIndexLabel" class="text-[10px] font-heading font-black text-purple-600 uppercase tracking-widest">Kasus 1 dari 3</span>
+                        <span class="text-[10px] font-body font-bold text-amber-500 uppercase"><i class="fa-solid fa-gamepad mr-1"></i> Story Mode</span>
+                    </div>
+                    <div class="w-full h-32 rounded-2xl border border-charcoal/15 overflow-hidden relative mb-4 shadow-inner flex items-end">
+                        <div id="quizStimulusSky" class="absolute inset-0 bg-gradient-to-t from-sunnyOrange to-amber-900 transition-all duration-700"></div>
+                        <div id="quizStimulusDust" class="absolute inset-0 bg-black/10 opacity-70 transition-all duration-700"></div>
+                        <svg class="absolute bottom-0 left-0 w-full h-1/2 z-10" viewBox="0 0 400 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 60 H400 V40 L380 32 L360 40 L340 10 L320 40 L220 40 L210 5 L190 5 L180 40 H0 Z" fill="#111827" />
+                            <line x1="120" y1="40" x2="140" y2="10" stroke="#F59E0B" stroke-width="1.5" opacity="0.6"/>
+                            <line x1="160" y1="40" x2="140" y2="10" stroke="#F59E0B" stroke-width="1.5" opacity="0.6"/>
+                        </svg>
+                        <div class="absolute top-2 left-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white text-[9px] font-mono flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                            <span id="quizLocationLabel">Pesisir Kenjeran, Surabaya</span>
+                        </div>
+                    </div>
+                    <div class="bg-purple-50 border border-purple-100 rounded-xl p-3 mb-4">
+                        <p id="quizStoryIntro" class="text-xs text-purple-900 font-body italic leading-relaxed">Loading Cerita...</p>
+                    </div>
+                    <h4 id="quizQuestionText" class="font-heading font-extrabold text-base text-charcoal uppercase leading-tight mb-4">Memuat Pertanyaan...</h4>
+                    <div id="quizAnswersWrapper" class="space-y-2"></div>
+                `;
+            }
+            loadQuizItem(0);
+        }
+
+        // --- Refleksi / Pledge ---
+        function publishNewStudentPledge() {
+            const nameEl = document.getElementById('pledgeNameInput');
+            const schoolEl = document.getElementById('pledgeSchoolInput');
+            const textEl = document.getElementById('pledgeTextInput');
+            const container = document.getElementById('pledgeBoardContainer');
+
+            if (!nameEl || !schoolEl || !textEl || !container) return;
+
+            const name = nameEl.value.trim();
+            const school = schoolEl.value.trim();
+            const text = textEl.value.trim();
+
+            if (!name || !school || !text) {
+                showToast("Silakan lengkapi seluruh kolom masukan terlebih dahulu!", "warning");
+                return;
+            }
+
+            const card = document.createElement('div');
+            card.className = "p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 space-y-1 transform scale-95 opacity-0 transition-all duration-300 shadow-sm";
+            card.innerHTML = `
+                <p class="text-xs text-charcoal font-body italic leading-relaxed">"${text}"</p>
+                <div class="flex justify-between items-center text-[10px] font-heading font-bold text-emerald-600 uppercase">
+                    <span>- ${name} (${school})</span>
+                    <span>Baru Saja</span>
+                </div>
+            `;
+
+            container.insertBefore(card, container.firstChild);
+
+            setTimeout(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+            }, 50);
+
+            nameEl.value = '';
+            schoolEl.value = '';
+            textEl.value = '';
+
+            showToast("Aspirasi Anda berhasil ditempel pada mading komitmen!", "success");
+        }
+
+        // --- Toast ---
+        function showToast(msg, type) {
+            const toast = document.getElementById('toastNotification');
+            const messageEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+
+            if (!toast || !messageEl || !iconEl) return;
+
+            messageEl.textContent = msg;
+
+            if (type === 'success') {
+                iconEl.className = 'fa-solid fa-circle-check text-emerald-400 text-sm';
+            } else if (type === 'warning') {
+                iconEl.className = 'fa-solid fa-circle-exclamation text-amber-400 text-sm';
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // =========================================
+        // INISIALISASI SAAT DOM LOAD
+        // =========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hero particles
+            const container = document.getElementById('heroCameraParticles');
+            if (container) {
+                container.innerHTML = '';
+                for (let i = 0; i < 20; i++) {
+                    const dot = document.createElement('div');
+                    const size = Math.random() * 5 + 3;
+                    dot.style.cssText = `
+                        position: absolute;
+                        width: ${size}px;
+                        height: ${size}px;
+                        border-radius: 50%;
+                        left: ${Math.random() * 100}%;
+                        top: ${Math.random() * 100}%;
+                        background-color: rgba(255, 159, 28, 0.4);
+                        opacity: ${Math.random() * 0.6 + 0.2};
+                        animation: float ${Math.random() * 4 + 4}s ease-in-out infinite;
+                    `;
+                    container.appendChild(dot);
+                }
+            }
+
+            // Lab slider
+            const dustSlider = document.getElementById('labDustSlider');
+            if (dustSlider) {
+                dustSlider.addEventListener('input', (e) => {
+                    updateLabSimulation(parseInt(e.target.value));
+                });
+                updateLabSimulation(2);
+            }
+
+            // Quiz initial load
+            loadQuizItem(0);
+
+            // Set default tab AR aktif
+            switchZoneTab('ar');
+        });
+    </script>
+</body>
+</html>
